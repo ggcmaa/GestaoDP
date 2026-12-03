@@ -3,176 +3,367 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Gestão de Atividades DP — CMAA</title>
+  <title>Gestão de Tickets DP — CMAA</title>
   <!-- Biblioteca Oficial MSAL.js 2.x -->
   <script src="https://alcdn.msauth.net/browser/2.38.0/js/msal-browser.min.js"></script>
   <style>
     :root {
-      /* Paleta da Identidade CMAA + Fundo Claro */
-      --bg-main: #f4f6f5;
+      /* Paleta Oficial CMAA */
+      --bg-main: #f3f6f4;
       --bg-card: #ffffff;
       --bg-sidebar: #ffffff;
-      --border: #d5ddd8;
-      --text-main: #1f2421;
-      --text-muted: #5a655e;
+      --border: #dce3de;
+      --border-strong: #c5d0c9;
+      --text-main: #1b241e;
+      --text-muted: #5c6960;
       
-      /* Cores da Logo CMAA */
       --cmaa-green-dark: #007934;
       --cmaa-green-mid: #3a9d38;
       --cmaa-lime: #8cc63f;
-      --cmaa-charcoal: #2b2b2b;
+      --cmaa-charcoal: #262b28;
       
       --accent: var(--cmaa-green-dark);
       --accent-hover: #005e28;
       --success: #1a7f37;
       --warning: #b07800;
       --danger: #cf222e;
-      --shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+      --shadow-sm: 0 1px 3px rgba(16, 24, 20, 0.05);
+      --shadow-md: 0 4px 14px rgba(16, 24, 20, 0.07);
+      --shadow-lg: 0 10px 28px rgba(16, 24, 20, 0.12);
     }
 
-    * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
+    * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
     body { background: var(--bg-main); color: var(--text-main); margin: 0; padding: 0; height: 100vh; overflow: hidden; }
 
     /* --- TELA 1: LOGIN --- */
     #login-screen {
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      height: 100vh; background: var(--bg-main); gap: 20px; text-align: center; padding: 20px;
+      height: 100vh; background: radial-gradient(circle at top right, #e7f2eb 0%, var(--bg-main) 55%);
+      gap: 20px; text-align: center; padding: 20px;
       border-top: 6px solid;
       border-image: linear-gradient(90deg, var(--cmaa-lime), var(--cmaa-green-dark)) 1;
     }
     .login-card {
-      background: var(--bg-card); padding: 40px 36px; border-radius: 12px;
-      border: 1px solid var(--border); box-shadow: 0 8px 24px rgba(0,0,0,0.08);
-      display: flex; flex-direction: column; align-items: center; gap: 16px; max-width: 420px; width: 100%;
+      background: var(--bg-card); padding: 44px 38px; border-radius: 14px;
+      border: 1px solid var(--border); box-shadow: var(--shadow-lg);
+      display: flex; flex-direction: column; align-items: center; gap: 16px; max-width: 430px; width: 100%;
     }
-    .login-logo { max-width: 200px; height: auto; }
-    #login-screen h1 { font-size: 1.5rem; margin: 4px 0 0 0; color: var(--cmaa-charcoal); }
-    #login-screen p { color: var(--text-muted); font-size: 0.95rem; margin: 0 0 8px 0; line-height: 1.5; }
+    .login-logo { max-width: 190px; height: auto; }
+    #login-screen h1 { font-size: 1.5rem; margin: 4px 0 0 0; color: var(--cmaa-charcoal); font-weight: 700; }
+    #login-screen p { color: var(--text-muted); font-size: 0.94rem; margin: 0 0 8px 0; line-height: 1.55; }
 
     /* --- TELA 2: LAYOUT PRINCIPAL (APP) --- */
     #app-screen { display: none; height: 100vh; width: 100vw; }
     
-    /* Menu Lateral */
+    /* Menu Lateral Profissional */
     aside {
-      width: 290px; background: var(--bg-sidebar); border-right: 1px solid var(--border);
-      display: flex; flex-direction: column; padding: 20px; gap: 16px; overflow-y: auto; flex-shrink: 0;
+      width: 260px; background: var(--bg-sidebar); border-right: 1px solid var(--border);
+      display: flex; flex-direction: column; padding: 22px 16px; gap: 18px; overflow-y: auto; flex-shrink: 0;
     }
     .sidebar-brand {
-      display: flex; flex-direction: column; align-items: center; padding-bottom: 16px;
-      border-bottom: 1px solid var(--border); gap: 10px;
+      display: flex; flex-direction: column; align-items: center; padding-bottom: 18px;
+      border-bottom: 1px solid var(--border); gap: 8px;
     }
-    .sidebar-logo { max-width: 150px; height: auto; }
+    .sidebar-logo { max-width: 142px; height: auto; }
+    .sidebar-dept-badge {
+      font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px;
+      color: var(--cmaa-green-dark); background: rgba(0, 121, 52, 0.09);
+      padding: 4px 12px; border-radius: 20px;
+    }
+
     aside h2 {
-      font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.6px;
-      margin: 4px 0 0 0; color: var(--text-muted); font-weight: 700;
+      font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.9px;
+      margin: 0 0 4px 10px; color: var(--text-muted); font-weight: 700;
     }
     
     .menu-list { display: flex; flex-direction: column; gap: 6px; }
     .menu-item {
-      padding: 10px 12px; border-radius: 6px; cursor: pointer; font-size: 0.9rem; color: var(--text-muted);
-      transition: 0.2s; border: 1px solid transparent; text-align: left; background: transparent; width: 100%;
-      font-weight: 500; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 11px 14px; border-radius: 9px; cursor: pointer; font-size: 0.91rem; color: var(--text-muted);
+      transition: all 0.18s ease; border: 1px solid transparent; text-align: left; background: transparent; width: 100%;
+      font-weight: 500; display: flex; align-items: center; justify-content: space-between; gap: 10px;
     }
-    .menu-item:hover { background: #edf3ef; color: var(--text-main); }
+    .menu-item-left { display: flex; align-items: center; gap: 10px; }
+    .menu-item:hover { background: #eff5f1; color: var(--text-main); }
     .menu-item.active {
-      background: rgba(0, 121, 52, 0.1); color: var(--cmaa-green-dark);
-      border-color: rgba(0, 121, 52, 0.3); font-weight: 600;
-      border-left: 4px solid var(--cmaa-green-dark);
+      background: linear-gradient(90deg, rgba(0, 121, 52, 0.12), rgba(140, 198, 63, 0.08));
+      color: var(--cmaa-green-dark);
+      border-color: rgba(0, 121, 52, 0.25);
+      font-weight: 700;
+      box-shadow: var(--shadow-sm);
+    }
+    .menu-pill {
+      font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 10px;
+      background: #e6ece8; color: var(--cmaa-charcoal);
+    }
+    .menu-item.active .menu-pill {
+      background: var(--cmaa-green-dark); color: #fff;
     }
 
-    /* Itens do Menu de Seleção de Planos */
-    .sidebar-divider {
-      height: 1px;
-      background: var(--border);
-      margin: 4px 0;
-    }
-    .plan-menu-item {
-      padding: 9px 12px;
-      border-radius: 6px;
-      cursor: pointer;
-      font-size: 0.86rem;
-      color: var(--text-muted);
-      transition: 0.2s;
-      border: 1px solid transparent;
-      text-align: left;
-      background: #f8faf9;
-      width: 100%;
-      font-weight: 500;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .plan-menu-item:hover {
-      background: #edf3ef;
-      color: var(--text-main);
-    }
-    .plan-menu-item.active {
-      background: rgba(0, 121, 52, 0.12);
-      color: var(--cmaa-green-dark);
-      border-color: rgba(0, 121, 52, 0.35);
-      font-weight: 600;
-      border-left: 4px solid var(--cmaa-green-dark);
-    }
-    .plan-menu-label {
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      flex: 1;
-    }
-    .plan-menu-badge {
-      font-size: 0.72rem;
-      background: #e6ece8;
-      color: var(--cmaa-charcoal);
-      padding: 2px 8px;
+    .sidebar-footer {
+      margin-top: auto;
+      padding: 14px 12px;
+      background: #f7faf8;
+      border: 1px solid var(--border);
       border-radius: 10px;
-      font-weight: 700;
-      flex-shrink: 0;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.45;
     }
-    .plan-menu-item.active .plan-menu-badge {
-      background: var(--cmaa-green-dark);
-      color: #ffffff;
-    }
+    .sidebar-footer strong { color: var(--cmaa-charcoal); display: block; margin-bottom: 2px; }
 
     /* Conteúdo Principal */
     .main-content { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
     
     header {
-      background: var(--bg-card); border-bottom: 1px solid var(--border); padding: 14px 24px;
-      display: flex; justify-content: space-between; align-items: center; box-shadow: var(--shadow);
+      background: var(--bg-card); border-bottom: 1px solid var(--border); padding: 14px 28px;
+      display: flex; justify-content: space-between; align-items: center; box-shadow: var(--shadow-sm);
       border-top: 4px solid;
       border-image: linear-gradient(90deg, var(--cmaa-lime), var(--cmaa-green-dark)) 1;
+      gap: 16px;
     }
-    .user-info { font-size: 0.85rem; color: var(--text-muted); }
+    .header-breadcrumb {
+      display: flex; align-items: center; gap: 8px; font-size: 0.78rem;
+      color: var(--cmaa-green-dark); font-weight: 600; margin-bottom: 2px;
+    }
+    .user-info { font-size: 0.84rem; color: var(--text-muted); }
 
-    .content-body { flex: 1; padding: 24px; overflow-y: auto; display: flex; flex-direction: column; gap: 24px; }
+    .content-body { flex: 1; padding: 24px 28px; overflow-y: auto; display: flex; flex-direction: column; gap: 22px; }
 
-    .view-container { display: none; flex-direction: column; gap: 24px; }
+    .view-container { display: none; flex-direction: column; gap: 22px; }
     .view-container.active { display: flex; }
 
-    /* Alerta de Erro de Permissão/API */
-    .alert-box {
-      background: rgba(207, 34, 46, 0.08);
-      border: 1px solid rgba(207, 34, 46, 0.35);
-      color: var(--danger);
-      padding: 12px 16px;
+    /* --- MENU HORIZONTAL DE SELEÇÃO DE PLANOS (ESTILO NAVEGAÇÃO DE PORTAL) --- */
+    .plans-nav-wrapper {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      overflow-x: auto;
+    }
+    .plans-nav-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      padding-right: 6px;
+      border-right: 1px solid var(--border);
+    }
+    .plans-nav-tabs {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+      overflow-x: auto;
+      padding: 2px 0;
+    }
+    .plan-tab-btn {
+      background: #f5f8f6;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      transition: all 0.18s ease;
+    }
+    .plan-tab-btn:hover {
+      background: #eaf2ed;
+      color: var(--text-main);
+      border-color: var(--border-strong);
+      box-shadow: none;
+    }
+    .plan-tab-btn.active {
+      background: linear-gradient(135deg, var(--cmaa-green-mid), var(--cmaa-green-dark));
+      color: #ffffff;
+      border-color: var(--cmaa-green-dark);
+      box-shadow: 0 2px 8px rgba(0, 121, 52, 0.24);
+    }
+    .plan-tab-count {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 10px;
+      background: rgba(0, 0, 0, 0.08);
+      color: inherit;
+    }
+    .plan-tab-btn.active .plan-tab-count {
+      background: rgba(255, 255, 255, 0.24);
+      color: #ffffff;
+    }
+
+    /* --- HUB DE PLANOS (CARDS DE NAVEGAÇÃO PARA OS TICKETS) --- */
+    .hub-header-banner {
+      background: linear-gradient(120deg, #007934 0%, #2b8a3e 65%, #5aa832 100%);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 24px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      box-shadow: var(--shadow-md);
+    }
+    .hub-header-banner h3 { margin: 0 0 6px 0; font-size: 1.3rem; font-weight: 700; }
+    .hub-header-banner p { margin: 0; font-size: 0.92rem; opacity: 0.92; max-width: 620px; }
+
+    .plans-hub-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 18px;
+    }
+    .plan-hub-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      transition: all 0.2s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .plan-hub-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--cmaa-lime), var(--cmaa-green-dark));
+    }
+    .plan-hub-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: rgba(0, 121, 52, 0.35);
+    }
+    .plan-hub-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .plan-hub-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: rgba(0, 121, 52, 0.1);
+      color: var(--cmaa-green-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      flex-shrink: 0;
+    }
+    .plan-hub-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--cmaa-charcoal);
+      margin: 0 0 4px 0;
+      line-height: 1.3;
+    }
+    .plan-hub-group {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      display: block;
+    }
+    .plan-hub-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      background: #f7faf8;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 10px;
+      text-align: center;
+    }
+    .plan-metric-item span:first-child {
+      display: block;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--cmaa-charcoal);
+    }
+    .plan-metric-item span:last-child {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+    .plan-metric-item.late span:first-child { color: var(--danger); }
+    .plan-metric-item.done span:first-child { color: var(--success); }
+
+    .plan-progress-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .plan-progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .plan-progress-bar {
+      width: 100%;
+      height: 7px;
+      background: #e5ece8;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .plan-progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--cmaa-lime), var(--cmaa-green-dark));
+      border-radius: 10px;
+      transition: width 0.35s ease;
+    }
+    .plan-hub-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 16px;
       border-radius: 8px;
       font-size: 0.88rem;
-      line-height: 1.45;
     }
-    .alert-box strong { display: block; margin-bottom: 4px; }
-    .alert-box ul { margin: 4px 0 0 18px; color: var(--cmaa-charcoal); }
+
+    /* Tela de Sem Acesso a Planos */
+    .no-access-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 48px 32px;
+      text-align: center;
+      max-width: 540px;
+      margin: 40px auto;
+      box-shadow: var(--shadow-md);
+    }
+    .no-access-box h3 { margin: 12px 0 8px 0; color: var(--cmaa-charcoal); font-size: 1.25rem; }
+    .no-access-box p { color: var(--text-muted); font-size: 0.93rem; line-height: 1.55; margin: 0 0 20px 0; }
 
     /* Barra de Ações e Filtros */
     .controls {
-      display: flex; gap: 12px; background: var(--bg-card); padding: 16px; border-radius: 8px;
-      border: 1px solid var(--border); box-shadow: var(--shadow); align-items: center; flex-wrap: wrap;
+      display: flex; gap: 12px; background: var(--bg-card); padding: 14px 16px; border-radius: 10px;
+      border: 1px solid var(--border); box-shadow: var(--shadow-sm); align-items: center; flex-wrap: wrap;
     }
     input[type="text"], input[type="date"], select, textarea {
       background: #f8faf9; color: var(--text-main); border: 1px solid var(--border);
-      padding: 8px 12px; border-radius: 6px; outline: none; font-size: 0.9rem; width: 100%;
+      padding: 9px 12px; border-radius: 7px; outline: none; font-size: 0.9rem; width: 100%;
     }
-    input[type="text"]:focus, select:focus, textarea:focus { border-color: var(--cmaa-green-dark); }
+    input[type="text"]:focus, select:focus, textarea:focus { border-color: var(--cmaa-green-dark); background: #fff; }
     input[type="text"] { flex: 1; min-width: 220px; }
     select { max-width: 260px; }
     textarea { resize: vertical; min-height: 110px; }
@@ -181,9 +372,9 @@
     button {
       background: linear-gradient(135deg, var(--cmaa-green-mid), var(--cmaa-green-dark));
       color: #fff; border: none; padding: 9px 18px;
-      border-radius: 6px; cursor: pointer; font-weight: 600; transition: 0.2s; font-size: 0.9rem;
+      border-radius: 7px; cursor: pointer; font-weight: 600; transition: 0.2s; font-size: 0.9rem;
     }
-    button:hover { background: var(--accent-hover); box-shadow: 0 2px 6px rgba(0, 121, 52, 0.25); }
+    button:hover { background: var(--accent-hover); box-shadow: 0 2px 8px rgba(0, 121, 52, 0.25); }
     button.secondary { background: #f4f6f5; border: 1px solid var(--border); color: var(--cmaa-charcoal); }
     button.secondary:hover { background: #e8edea; border-color: var(--text-muted); box-shadow: none; }
     button.danger { background: var(--danger); color: #fff; }
@@ -198,25 +389,30 @@
     .summary-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: 10px;
       padding: 14px 16px;
-      box-shadow: var(--shadow);
+      box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
       gap: 4px;
       border-top: 3px solid var(--cmaa-green-dark);
+      transition: transform 0.15s ease;
+    }
+    .summary-card.clickable:hover {
+      transform: translateY(-2px);
+      border-color: rgba(0, 121, 52, 0.35);
     }
     .summary-card-title {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--text-muted);
       text-transform: uppercase;
-      font-weight: 600;
+      font-weight: 700;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
     .summary-card-value {
-      font-size: 1.4rem;
+      font-size: 1.45rem;
       font-weight: 700;
       color: var(--cmaa-charcoal);
     }
@@ -229,19 +425,19 @@
     }
     .count-pill {
       font-size: 0.75rem; background: #e6ece8; color: var(--cmaa-charcoal);
-      padding: 2px 10px; border-radius: 12px; font-weight: 600;
+      padding: 2px 10px; border-radius: 12px; font-weight: 700;
     }
     
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(305px, 1fr)); gap: 16px; }
     
-    /* Cards de Tarefas */
+    /* Cards de Tickets */
     .card {
-      background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px;
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px;
       padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
-      box-shadow: var(--shadow); transition: transform 0.2s;
+      box-shadow: var(--shadow-sm); transition: all 0.2s ease;
       border-left: 4px solid var(--cmaa-charcoal);
     }
-    .card:hover { transform: translateY(-2px); }
+    .card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
     .card.semaforo-ok { border-left: 4px solid var(--success); }
     .card.semaforo-warn { border-left: 4px solid var(--warning); }
     .card.semaforo-late { border-left: 4px solid var(--danger); }
@@ -256,7 +452,7 @@
       background: rgba(0, 121, 52, 0.08);
       border: 1px solid rgba(0, 121, 52, 0.2);
       padding: 2px 8px;
-      border-radius: 4px;
+      border-radius: 5px;
       margin-bottom: 6px;
     }
 
@@ -273,13 +469,13 @@
 
     .meta { font-size: 0.8rem; color: var(--text-muted); display: flex; flex-direction: column; gap: 4px; }
     .actions { display: flex; gap: 8px; padding-top: 10px; border-top: 1px solid var(--border); }
-    .actions button { flex: 1; font-size: 0.78rem; padding: 6px 8px; }
+    .actions button { flex: 1; font-size: 0.78rem; padding: 7px 8px; }
 
     /* Dashboard do Semáforo */
     .semaforo-kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
     .semaforo-kpi {
-      background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px;
-      padding: 16px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 6px;
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px;
+      padding: 16px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 6px;
     }
     .semaforo-kpi.red { border-top: 4px solid var(--danger); }
     .semaforo-kpi.yellow { border-top: 4px solid var(--warning); }
@@ -290,7 +486,7 @@
     /* Modal */
     dialog {
       background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border);
-      border-radius: 8px; padding: 24px; width: 90%; max-width: 520px; box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+      border-radius: 12px; padding: 24px; width: 90%; max-width: 520px; box-shadow: var(--shadow-lg);
     }
     dialog::backdrop { background: rgba(0, 0, 0, 0.45); }
     dialog select { max-width: 100%; }
@@ -305,8 +501,8 @@
   <div id="login-screen">
     <div class="login-card">
       <img src="CMAA.png" alt="Logo CMAA" class="login-logo">
-      <h1>Gestão de Atividades — DP</h1>
-      <p>Acesse com sua conta corporativa Microsoft para gerenciar os planos do Departamento Pessoal.</p>
+      <h1>Central de Tickets — DP</h1>
+      <p>Entre com sua conta corporativa Microsoft para acessar exclusivamente os planos do Departamento Pessoal dos quais você é membro.</p>
       <button onclick="signIn()" style="width: 100%; padding: 12px 24px; font-size: 1rem;">Entrar com Microsoft</button>
     </div>
   </div>
@@ -318,23 +514,30 @@
     <aside>
       <div class="sidebar-brand">
         <img src="CMAA.png" alt="Logo CMAA" class="sidebar-logo">
+        <span class="sidebar-dept-badge">Departamento Pessoal</span>
       </div>
 
-      <h2>Visões</h2>
-      <div class="menu-list">
-        <button class="menu-item active" id="menu-tasks" onclick="switchView('tasks')">
-          <span>📋 Atividades DP</span>
-        </button>
-        <button class="menu-item" id="menu-semaforo" onclick="switchView('semaforo')">
-          <span>🚦 Semáforo de Prazos</span>
-        </button>
+      <div>
+        <h2>Navegação</h2>
+        <div class="menu-list">
+          <button class="menu-item active" id="menu-hub" onclick="switchView('hub')">
+            <span class="menu-item-left">🗂️ Meus Planos</span>
+            <span class="menu-pill" id="sidebar-plans-count">0</span>
+          </button>
+          <button class="menu-item" id="menu-tasks" onclick="switchView('tasks')">
+            <span class="menu-item-left">🎫 Tickets / Atividades</span>
+            <span class="menu-pill" id="sidebar-open-count">0</span>
+          </button>
+          <button class="menu-item" id="menu-semaforo" onclick="switchView('semaforo')">
+            <span class="menu-item-left">🚦 Semáforo de Prazos</span>
+            <span class="menu-pill" id="sidebar-late-count">0</span>
+          </button>
+        </div>
       </div>
 
-      <div class="sidebar-divider"></div>
-
-      <h2>Planos do Planner</h2>
-      <div class="menu-list" id="sidebar-plans-menu">
-        <span style="font-size:0.8rem; color:var(--text-muted);">Carregando planos...</span>
+      <div class="sidebar-footer">
+        <strong>Acesso Baseado em Vínculo</strong>
+        Você visualiza somente os planos em que está cadastrado como membro no Microsoft Planner.
       </div>
     </aside>
 
@@ -342,22 +545,61 @@
     <div class="main-content">
       <header>
         <div>
-          <h2 id="current-plan-title" style="margin:0; font-size: 1.2rem; color: var(--cmaa-charcoal);">Departamento Pessoal — Todos os Planos</h2>
+          <div class="header-breadcrumb" id="header-breadcrumb">Departamento Pessoal • Visão Geral</div>
+          <h2 id="current-plan-title" style="margin:0; font-size: 1.22rem; color: var(--cmaa-charcoal);">Meus Planos do DP</h2>
           <span id="user-info" class="user-info">Carregando usuário...</span>
         </div>
-        <button class="secondary" onclick="signOut()">Sair</button>
+        <div style="display:flex; gap:10px; align-items:center;">
+          <button class="secondary" onclick="loadMemberDpPlans()">↻ Sincronizar</button>
+          <button class="secondary" onclick="signOut()">Sair</button>
+        </div>
       </header>
 
       <div class="content-body">
-        <div id="planner-error-banner" class="alert-box" style="display:none;"></div>
         
-        <!-- VISÃO 1: ATIVIDADES -->
-        <div id="view-tasks" class="view-container active">
+        <!-- ESTADO: CARREGANDO OU SEM PLANOS DE MEMBRO -->
+        <div id="view-empty-access" style="display:none;">
+          <div class="no-access-box">
+            <div style="font-size: 2.5rem;">🔒</div>
+            <h3>Nenhum plano do DP vinculado ao seu usuário</h3>
+            <p>
+              Você não é membro de nenhum dos planos configurados para o Departamento Pessoal. 
+              Solicite ao responsável pela equipe a sua inclusão no grupo correspondente no Microsoft Teams / Planner.
+            </p>
+            <button class="secondary" onclick="loadMemberDpPlans()">↻ Verificar Novamente</button>
+          </div>
+        </div>
+
+        <!-- VISÃO 1: HUB DE PLANOS (MENU VISUAL DE NAVEGAÇÃO PARA OS TICKETS) -->
+        <div id="view-hub" class="view-container active">
+          <div class="hub-header-banner">
+            <div>
+              <h3>Selecione um Plano para Gerenciar os Tickets</h3>
+              <p>Abaixo estão listados exclusivamente os planos do Departamento Pessoal em que você participa. Clique em um plano para abrir seus tickets ou visualize todos de forma consolidada.</p>
+            </div>
+            <button style="background:#ffffff; color:var(--cmaa-green-dark);" onclick="openPlanTickets('')">
+              🎫 Ver Todos os Tickets (<span id="hub-all-open-count">0</span>)
+            </button>
+          </div>
+
+          <div id="plans-hub-grid" class="plans-hub-grid">
+            <p style="color:var(--text-muted); font-size:0.9rem;">Verificando permissões e carregando seus planos...</p>
+          </div>
+        </div>
+
+        <!-- VISÃO 2: TICKETS / ATIVIDADES -->
+        <div id="view-tasks" class="view-container">
           
+          <!-- Menu Horizontal de Planos para Navegação Rápida -->
+          <div class="plans-nav-wrapper">
+            <span class="plans-nav-label">Planos</span>
+            <div class="plans-nav-tabs" id="tasks-plans-tabs"></div>
+          </div>
+
           <div id="summary-cards-container" class="summary-grid"></div>
 
           <div class="controls">
-            <input type="text" id="filter-search" placeholder="🔍 Pesquisar por atividade, bucket ou responsável..." oninput="renderTasks()">
+            <input type="text" id="filter-search" placeholder="🔍 Pesquisar ticket por título, bucket ou responsável..." oninput="renderTasks()">
             
             <select id="filter-bucket" onchange="renderTasks()">
               <option value="">Todos os Buckets (Colunas)</option>
@@ -365,31 +607,36 @@
 
             <select id="filter-status" onchange="renderTasks()">
               <option value="open">Pendentes e Em Andamento</option>
-              <option value="all">Todas as Tarefas</option>
-              <option value="completed">Concluídas (100%)</option>
+              <option value="all">Todos os Tickets</option>
+              <option value="completed">Concluídos (100%)</option>
             </select>
-
-            <button class="secondary" onclick="loadAllDpPlans()">↻ Atualizar</button>
           </div>
 
           <div class="time-section">
-            <h3><span>⚡ Criadas esta semana</span><span id="count-week" class="count-pill">0</span></h3>
+            <h3><span>⚡ Abertos esta semana</span><span id="count-week" class="count-pill">0</span></h3>
             <div id="grid-week" class="grid"></div>
           </div>
 
           <div class="time-section">
-            <h3><span>📅 Criadas este mês</span><span id="count-month" class="count-pill">0</span></h3>
+            <h3><span>📅 Abertos este mês</span><span id="count-month" class="count-pill">0</span></h3>
             <div id="grid-month" class="grid"></div>
           </div>
 
           <div class="time-section">
-            <h3><span>🗂️ Outras (Anteriores)</span><span id="count-others" class="count-pill">0</span></h3>
+            <h3><span>🗂️ Outros (Anteriores)</span><span id="count-others" class="count-pill">0</span></h3>
             <div id="grid-others" class="grid"></div>
           </div>
         </div>
 
-        <!-- VISÃO 2: SEMÁFORO DE PRAZOS -->
+        <!-- VISÃO 3: SEMÁFORO DE PRAZOS -->
         <div id="view-semaforo" class="view-container">
+
+          <!-- Menu Horizontal de Planos -->
+          <div class="plans-nav-wrapper">
+            <span class="plans-nav-label">Planos</span>
+            <div class="plans-nav-tabs" id="semaforo-plans-tabs"></div>
+          </div>
+
           <div class="semaforo-kpi-grid">
             <div class="semaforo-kpi red">
               <span>🔴 Atrasados</span>
@@ -412,20 +659,18 @@
 
             <select id="semaforo-filter-status" onchange="renderSemaforo()">
               <option value="open">Apenas Pendentes / Em Andamento</option>
-              <option value="all">Todas as Atividades</option>
-              <option value="completed">Apenas Concluídas</option>
+              <option value="all">Todos os Tickets</option>
+              <option value="completed">Apenas Concluídos</option>
             </select>
-
-            <button class="secondary" onclick="loadAllDpPlans()">↻ Atualizar Dados</button>
           </div>
 
           <div class="time-section">
-            <h3><span>🚨 Atividades em Alerta / Atrasadas</span></h3>
+            <h3><span>🚨 Tickets em Alerta / Atrasados</span></h3>
             <div id="grid-semaforo-late" class="grid"></div>
           </div>
 
-          <div class="time-section" style="margin-top: 16px;">
-            <h3><span>✅ Atividades no Prazo</span></h3>
+          <div class="time-section" style="margin-top: 12px;">
+            <h3><span>✅ Tickets no Prazo</span></h3>
             <div id="grid-semaforo-ok" class="grid"></div>
           </div>
         </div>
@@ -436,7 +681,7 @@
 
   <!-- Modal de Edição com Descrição -->
   <dialog id="edit-modal">
-    <h3 style="margin-top:0; color: var(--cmaa-charcoal);">Editar / Gerenciar Atividade DP</h3>
+    <h3 style="margin-top:0; color: var(--cmaa-charcoal);">Gerenciar Ticket — DP</h3>
     <input type="hidden" id="edit-task-id">
     <input type="hidden" id="edit-task-etag">
     
@@ -446,36 +691,36 @@
     </div>
 
     <div class="form-group">
-      <label>Título da Tarefa</label>
+      <label>Título do Ticket</label>
       <input type="text" id="edit-title">
     </div>
 
     <div class="form-group">
-      <label>Bucket (Coluna do Plano)</label>
+      <label>Bucket (Etapa / Coluna)</label>
       <select id="edit-bucket"></select>
     </div>
 
     <div class="form-group">
-      <label>Descrição da Atividade</label>
-      <textarea id="edit-description" placeholder="Detalhes ou descrição completa da atividade..."></textarea>
+      <label>Descrição / Detalhamento</label>
+      <textarea id="edit-description" placeholder="Detalhes ou observações do atendimento..."></textarea>
     </div>
     
     <div class="form-group">
-      <label>Progresso</label>
+      <label>Status / Progresso</label>
       <select id="edit-progress">
-        <option value="0">Não Iniciada (0%)</option>
+        <option value="0">Não Iniciado (0%)</option>
         <option value="50">Em Andamento (50%)</option>
-        <option value="100">Concluída (100%)</option>
+        <option value="100">Concluído (100%)</option>
       </select>
     </div>
 
     <div class="form-group">
-      <label>Data de Conclusão (Prazo)</label>
+      <label>Prazo de Conclusão</label>
       <input type="date" id="edit-due">
     </div>
 
     <div class="modal-footer">
-      <button class="danger" onclick="deleteTask()">🗑️ Deletar Tarefa</button>
+      <button class="danger" onclick="deleteTask()">🗑️ Excluir Ticket</button>
       <div class="modal-buttons">
         <button class="secondary" onclick="document.getElementById('edit-modal').close()">Cancelar</button>
         <button onclick="saveTaskEdit()">Salvar Alterações</button>
@@ -499,7 +744,7 @@
   const graphScopes = ["User.Read", "Tasks.ReadWrite", "Group.Read.All", "Directory.Read.All"];
   const msalInstance = new msal.PublicClientApplication(msalConfig);
 
-  // IDs dos 5 Planos do Planner do Departamento Pessoal
+  // Universo de Planos do Departamento Pessoal (o usuário verá apenas aqueles em que é membro)
   const DP_PLAN_IDS = [
     "Shv7MV8xlEudWjZHLUi1LmQAGa8d",
     "MskXOq5FjUuw2Pe61luHiGQAGHzx",
@@ -508,11 +753,7 @@
     "jwei6ErChkylUV_AsPSjiGQADiFi"
   ];
 
-  // Deixe vazio ([]) para liberar a qualquer usuário autenticado do tenant CMAA
-  // ou adicione e-mails específicos em minúsculo:
-  const AUTHORIZED_USERS = [];
-
-  // Regras de SLA (dias corridos após abertura caso a tarefa não tenha dueDateTime)
+  // Regras de SLA (dias corridos após abertura caso o ticket não tenha prazo explícito)
   const SLA_RULES = {
     "admissao": 3,
     "rescisao": 2,
@@ -527,9 +768,11 @@
   };
 
   let currentAccount = null;
-  let selectedPlanId = ""; // "" = Todos os Planos
+  let activeView = "hub";
+  let selectedPlanId = ""; // "" = Todos os planos do usuário
   let allTasks = [];
-  let plansMap = {};        // planId -> { id, title }
+  let memberPlansList = []; // Lista ordenada apenas dos planos onde o usuário é membro
+  let plansMap = {};        // planId -> { id, title, groupName }
   let bucketsMap = {};      // bucketId -> { id, name, planId }
   let bucketsByPlan = {};   // planId -> [ { id, name } ]
   let userCache = {};
@@ -540,7 +783,7 @@
       const accounts = msalInstance.getAllAccounts();
       if (accounts.length > 0) {
         currentAccount = accounts[0];
-        validateAndStart();
+        startSession();
       }
     } catch (error) {
       console.error("Erro no handleRedirectPromise:", error);
@@ -556,62 +799,88 @@
     }
   }
 
-  function validateAndStart() {
-    const userEmail = (currentAccount.username || "").toLowerCase().trim();
-    
-    if (AUTHORIZED_USERS.length > 0 && !AUTHORIZED_USERS.includes(userEmail)) {
-      alert(`Acesso Negado!\n\nO usuário "${userEmail}" não tem permissão para acessar este painel do DP.`);
-      signOut();
-      return;
-    }
-
-    showAppScreen();
-    loadAllDpPlans();
+  function startSession() {
+    document.getElementById("login-screen").style.display = "none";
+    document.getElementById("app-screen").style.display = "flex";
+    document.getElementById("user-info").innerText = `${currentAccount.name} (${currentAccount.username})`;
+    loadMemberDpPlans();
   }
 
   function signOut() {
     msalInstance.logoutRedirect({ account: currentAccount });
   }
 
-  function showAppScreen() {
-    document.getElementById("login-screen").style.display = "none";
-    document.getElementById("app-screen").style.display = "flex";
-    document.getElementById("user-info").innerText = `${currentAccount.name} (${currentAccount.username})`;
+  function updateHeaderInfo() {
+    const breadcrumb = document.getElementById("header-breadcrumb");
+    const titleEl = document.getElementById("current-plan-title");
+    const planObj = selectedPlanId ? plansMap[selectedPlanId] : null;
+
+    if (activeView === "hub") {
+      breadcrumb.innerText = "Departamento Pessoal • Central de Planos";
+      titleEl.innerText = "Meus Planos do DP";
+    } else if (activeView === "tasks") {
+      breadcrumb.innerText = planObj
+        ? `Departamento Pessoal • ${planObj.groupName || "Plano"}`
+        : "Departamento Pessoal • Visão Consolidada";
+      titleEl.innerText = planObj ? `Tickets — ${planObj.title}` : "Todos os Meus Tickets";
+    } else if (activeView === "semaforo") {
+      breadcrumb.innerText = planObj
+        ? `Semáforo de Prazos • ${planObj.title}`
+        : "Semáforo de Prazos • Todos os Planos";
+      titleEl.innerText = planObj ? `Prazos — ${planObj.title}` : "Semáforo de Prazos (Geral)";
+    }
   }
 
   function switchView(viewName) {
-    document.querySelectorAll("#menu-tasks, #menu-semaforo").forEach(el => el.classList.remove("active"));
+    activeView = viewName;
+
+    document.querySelectorAll("#menu-hub, #menu-tasks, #menu-semaforo").forEach(el => el.classList.remove("active"));
     document.querySelectorAll(".view-container").forEach(el => el.classList.remove("active"));
 
-    if (viewName === 'tasks') {
+    if (memberPlansList.length === 0) {
+      document.getElementById("view-empty-access").style.display = "block";
+      updateHeaderInfo();
+      return;
+    }
+
+    document.getElementById("view-empty-access").style.display = "none";
+
+    if (viewName === "hub") {
+      document.getElementById("menu-hub").classList.add("active");
+      document.getElementById("view-hub").classList.add("active");
+      renderPlansHub();
+    } else if (viewName === "tasks") {
       document.getElementById("menu-tasks").classList.add("active");
       document.getElementById("view-tasks").classList.add("active");
+      renderPlanNavigationTabs();
       renderTasks();
-    } else if (viewName === 'semaforo') {
+    } else if (viewName === "semaforo") {
       document.getElementById("menu-semaforo").classList.add("active");
       document.getElementById("view-semaforo").classList.add("active");
+      renderPlanNavigationTabs();
       renderSemaforo();
     }
+
+    updateHeaderInfo();
   }
 
-  // Seleção de Plano pelo Menu Lateral
-  function selectPlan(planId) {
+  // Abre diretamente a visão de Tickets filtrada pelo plano escolhido
+  function openPlanTickets(planId) {
     selectedPlanId = planId || "";
-    
-    // Atualiza título do cabeçalho
-    const headerTitle = document.getElementById("current-plan-title");
-    if (!selectedPlanId) {
-      headerTitle.innerText = "Departamento Pessoal — Todos os Planos";
-    } else if (plansMap[selectedPlanId]) {
-      headerTitle.innerText = `Departamento Pessoal ➔ ${plansMap[selectedPlanId].title}`;
-    }
-
-    renderSidebarPlansMenu();
     updateBucketFilterOptions();
+    switchView("tasks");
+  }
 
-    if (document.getElementById("view-tasks").classList.contains("active")) {
+  // Alterna entre planos dentro das abas horizontais de Tickets ou Semáforo
+  function selectPlanFilter(planId) {
+    selectedPlanId = planId || "";
+    renderPlanNavigationTabs();
+    updateBucketFilterOptions();
+    updateHeaderInfo();
+
+    if (activeView === "tasks") {
       renderTasks();
-    } else if (document.getElementById("view-semaforo").classList.contains("active")) {
+    } else if (activeView === "semaforo") {
       renderSemaforo();
     }
   }
@@ -643,62 +912,88 @@
   }
 
   // =========================================================================
-  // CARREGAMENTO CONSOLIDADO DOS 5 PLANOS DO DP
+  // DESCOBERTA E CARREGAMENTO APENAS DOS PLANOS EM QUE O USUÁRIO É MEMBRO
   // =========================================================================
-  async function loadAllDpPlans() {
-    const errBanner = document.getElementById("planner-error-banner");
-    errBanner.style.display = "none";
-    errBanner.innerHTML = "";
-
+  async function loadMemberDpPlans() {
     plansMap = {};
     bucketsMap = {};
     bucketsByPlan = {};
+    memberPlansList = [];
     let loadedTasks = [];
-    let planErrors = [];
 
-    const results = await Promise.all(
-      DP_PLAN_IDS.map(async (planId) => {
-        try {
-          const [planInfo, bucketsData, tasksData] = await Promise.all([
-            graphFetch(`/planner/plans/${planId}`),
-            graphFetch(`/planner/plans/${planId}/buckets`),
-            graphFetch(`/planner/plans/${planId}/tasks`)
-          ]);
-          return { ok: true, planId, planInfo, buckets: bucketsData.value || [], tasks: tasksData.value || [] };
-        } catch (err) {
-          return { ok: false, planId, error: err.message };
-        }
-      })
-    );
+    try {
+      // 1. Obtém grupos dos quais o usuário é membro e planos vinculados ao usuário
+      const [memberGroupsData, myPlansData] = await Promise.all([
+        graphFetch("/me/memberOf?$select=id,displayName").catch(() => ({ value: [] })),
+        graphFetch("/me/planner/plans").catch(() => ({ value: [] }))
+      ]);
 
-    results.forEach(res => {
-      if (!res.ok) {
-        planErrors.push(`Plano ${res.planId}: ${res.error}`);
-        return;
-      }
-
-      const planTitle = res.planInfo.title || res.planId;
-      plansMap[res.planId] = { id: res.planId, title: planTitle };
-      bucketsByPlan[res.planId] = res.buckets;
-
-      res.buckets.forEach(b => {
-        bucketsMap[b.id] = { id: b.id, name: b.name, planId: res.planId };
+      const memberGroupMap = {};
+      (memberGroupsData.value || []).forEach(g => {
+        if (g.id) memberGroupMap[g.id] = g.displayName || "Equipe DP";
       });
 
-      res.tasks.forEach(t => {
-        loadedTasks.push({
-          ...t,
-          _planId: res.planId,
-          _planTitle: planTitle
-        });
-      });
-    });
+      const myPlannerPlanIds = new Set((myPlansData.value || []).map(p => p.id));
 
-    if (planErrors.length > 0) {
-      errBanner.style.display = "block";
-      errBanner.innerHTML =
-        `<strong>Aviso ao carregar plano(s) do Planner (${planErrors.length}):</strong>` +
-        `<ul>${planErrors.map(e => `<li>${e}</li>`).join("")}</ul>`;
+      // 2. Para cada plano do DP, verifica se o usuário é membro (via /me/planner/plans ou grupo proprietário)
+      const verifiedPlans = [];
+
+      await Promise.all(
+        DP_PLAN_IDS.map(async (planId) => {
+          try {
+            const planInfo = await graphFetch(`/planner/plans/${planId}`);
+            const ownerGroupId = planInfo.owner;
+            const isMember = myPlannerPlanIds.has(planId) || Boolean(ownerGroupId && memberGroupMap[ownerGroupId]);
+
+            if (isMember) {
+              verifiedPlans.push({
+                id: planId,
+                title: planInfo.title || planId,
+                groupName: (ownerGroupId && memberGroupMap[ownerGroupId]) || "Departamento Pessoal"
+              });
+            }
+          } catch (_) {
+            // Sem acesso ou plano inexistente: ignora silenciosamente
+          }
+        })
+      );
+
+      // Mantém a ordem original definida em DP_PLAN_IDS
+      verifiedPlans.sort((a, b) => DP_PLAN_IDS.indexOf(a.id) - DP_PLAN_IDS.indexOf(b.id));
+      memberPlansList = verifiedPlans;
+
+      // 3. Carrega buckets e tarefas somente dos planos verificados como membro
+      await Promise.all(
+        memberPlansList.map(async (plan) => {
+          plansMap[plan.id] = plan;
+          try {
+            const [bucketsData, tasksData] = await Promise.all([
+              graphFetch(`/planner/plans/${plan.id}/buckets`),
+              graphFetch(`/planner/plans/${plan.id}/tasks`)
+            ]);
+
+            const buckets = bucketsData.value || [];
+            bucketsByPlan[plan.id] = buckets;
+
+            buckets.forEach(b => {
+              bucketsMap[b.id] = { id: b.id, name: b.name, planId: plan.id };
+            });
+
+            (tasksData.value || []).forEach(t => {
+              loadedTasks.push({
+                ...t,
+                _planId: plan.id,
+                _planTitle: plan.title,
+                _groupName: plan.groupName
+              });
+            });
+          } catch (err) {
+            console.error(`Erro ao carregar tarefas do plano ${plan.title}:`, err);
+          }
+        })
+      );
+    } catch (error) {
+      console.error("Erro ao validar vínculos de planos:", error);
     }
 
     allTasks = loadedTasks.sort((a, b) => new Date(b.createdDateTime) - new Date(a.createdDateTime));
@@ -707,46 +1002,121 @@
       selectedPlanId = "";
     }
 
-    renderSidebarPlansMenu();
+    updateSidebarCounters();
     updateBucketFilterOptions();
 
-    if (document.getElementById("view-tasks").classList.contains("active")) {
-      renderTasks();
-    } else if (document.getElementById("view-semaforo").classList.contains("active")) {
-      renderSemaforo();
-    }
-  }
-
-  function renderSidebarPlansMenu() {
-    const container = document.getElementById("sidebar-plans-menu");
-    const loadedPlans = Object.values(plansMap);
-
-    if (!loadedPlans.length) {
-      container.innerHTML = '<span style="font-size:0.8rem; color:var(--danger);">Nenhum plano disponível.</span>';
+    if (memberPlansList.length === 0) {
+      document.querySelectorAll(".view-container").forEach(el => el.classList.remove("active"));
+      document.getElementById("view-empty-access").style.display = "block";
+      updateHeaderInfo();
       return;
     }
 
+    document.getElementById("view-empty-access").style.display = "none";
+    switchView(activeView);
+  }
+
+  function updateSidebarCounters() {
+    const openTasks = allTasks.filter(t => t.percentComplete < 100);
+    const lateTasks = openTasks.filter(t => calculateSemaforo(t).status === "late");
+
+    document.getElementById("sidebar-plans-count").innerText = memberPlansList.length;
+    document.getElementById("sidebar-open-count").innerText = openTasks.length;
+    document.getElementById("sidebar-late-count").innerText = lateTasks.length;
+
+    const hubAllCountEl = document.getElementById("hub-all-open-count");
+    if (hubAllCountEl) hubAllCountEl.innerText = openTasks.length;
+  }
+
+  // Renderiza os cards profissionais da tela "Meus Planos"
+  function renderPlansHub() {
+    const container = document.getElementById("plans-hub-grid");
+
+    if (!memberPlansList.length) {
+      container.innerHTML = "";
+      return;
+    }
+
+    container.innerHTML = memberPlansList.map(plan => {
+      const planTasks = allTasks.filter(t => t._planId === plan.id);
+      const totalCount = planTasks.length;
+      const doneCount = planTasks.filter(t => t.percentComplete === 100).length;
+      const openTasks = planTasks.filter(t => t.percentComplete < 100);
+      const lateCount = openTasks.filter(t => calculateSemaforo(t).status === "late").length;
+      const pctDone = totalCount > 0 ? Math.round((doneCount / totalCount) * 100) : 0;
+
+      return `
+        <div class="plan-hub-card">
+          <div>
+            <div class="plan-hub-top">
+              <div>
+                <h4 class="plan-hub-title">${plan.title}</h4>
+                <span class="plan-hub-group">👥 ${plan.groupName}</span>
+              </div>
+              <div class="plan-hub-icon">📋</div>
+            </div>
+
+            <div class="plan-hub-metrics" style="margin-top: 16px;">
+              <div class="plan-metric-item">
+                <span>${openTasks.length}</span>
+                <span>Em Aberto</span>
+              </div>
+              <div class="plan-metric-item late">
+                <span>${lateCount}</span>
+                <span>Atrasados</span>
+              </div>
+              <div class="plan-metric-item done">
+                <span>${doneCount}</span>
+                <span>Concluídos</span>
+              </div>
+            </div>
+
+            <div class="plan-progress-wrap" style="margin-top: 14px;">
+              <div class="plan-progress-label">
+                <span>Taxa de Conclusão</span>
+                <span>${pctDone}% (${doneCount}/${totalCount})</span>
+              </div>
+              <div class="plan-progress-bar">
+                <div class="plan-progress-fill" style="width: ${pctDone}%;"></div>
+              </div>
+            </div>
+          </div>
+
+          <button class="plan-hub-btn" onclick="openPlanTickets('${plan.id}')">
+            <span>Acessar Tickets do Plano</span>
+            <span>➔</span>
+          </button>
+        </div>
+      `;
+    }).join("");
+  }
+
+  // Renderiza o menu superior horizontal de seleção de planos nas telas de Tickets e Semáforo
+  function renderPlanNavigationTabs() {
     const totalOpen = allTasks.filter(t => t.percentComplete < 100).length;
 
-    let html = `
-      <button class="plan-menu-item ${selectedPlanId === "" ? "active" : ""}" onclick="selectPlan('')">
-        <span class="plan-menu-label">🗂️ Todos os Planos</span>
-        <span class="plan-menu-badge">${totalOpen}</span>
+    let tabsHtml = `
+      <button type="button" class="plan-tab-btn ${selectedPlanId === "" ? "active" : ""}" onclick="selectPlanFilter('')">
+        <span>Todos os Planos</span>
+        <span class="plan-tab-count">${totalOpen}</span>
       </button>
     `;
 
-    loadedPlans.forEach(p => {
-      const openCount = allTasks.filter(t => t._planId === p.id && t.percentComplete < 100).length;
-      const isActive = selectedPlanId === p.id;
-      html += `
-        <button class="plan-menu-item ${isActive ? "active" : ""}" onclick="selectPlan('${p.id}')" title="${p.title}">
-          <span class="plan-menu-label">📁 ${p.title}</span>
-          <span class="plan-menu-badge">${openCount}</span>
+    memberPlansList.forEach(plan => {
+      const openCount = allTasks.filter(t => t._planId === plan.id && t.percentComplete < 100).length;
+      const isActive = selectedPlanId === plan.id;
+      tabsHtml += `
+        <button type="button" class="plan-tab-btn ${isActive ? "active" : ""}" onclick="selectPlanFilter('${plan.id}')">
+          <span>${plan.title}</span>
+          <span class="plan-tab-count">${openCount}</span>
         </button>
       `;
     });
 
-    container.innerHTML = html;
+    const tasksTabs = document.getElementById("tasks-plans-tabs");
+    const semaforoTabs = document.getElementById("semaforo-plans-tabs");
+    if (tasksTabs) tasksTabs.innerHTML = tabsHtml;
+    if (semaforoTabs) semaforoTabs.innerHTML = tabsHtml;
   }
 
   function updateBucketFilterOptions() {
@@ -776,7 +1146,7 @@
   }
 
   async function getAssigneeNames(assignments) {
-    if (!assignments || Object.keys(assignments).length === 0) return "Não atribuída";
+    if (!assignments || Object.keys(assignments).length === 0) return "Não atribuído";
     let names = [];
     for (const userId of Object.keys(assignments)) {
       if (!userCache[userId]) {
@@ -840,7 +1210,7 @@
     const gridOthers = document.getElementById("grid-others");
     const summaryContainer = document.getElementById("summary-cards-container");
 
-    gridWeek.innerHTML = gridMonth.innerHTML = gridOthers.innerHTML = "<p style='color:var(--text-muted); font-size:0.85rem;'>Carregando...</p>";
+    gridWeek.innerHTML = gridMonth.innerHTML = gridOthers.innerHTML = "<p style='color:var(--text-muted); font-size:0.85rem;'>Carregando tickets...</p>";
 
     let filtered = allTasks.filter(t => {
       if (statusFilter === "open" && t.percentComplete === 100) return false;
@@ -850,20 +1220,19 @@
       return true;
     });
 
-    // Cards de resumo superiores:
-    // Em "Todos os Planos", mostra o total por plano; em um plano específico, mostra o total por bucket.
+    // Cards de resumo por Plano (quando "Todos") ou por Bucket (quando um Plano está selecionado)
     let summaryHtml = `
       <div class="summary-card" style="border-top-color: var(--cmaa-charcoal);">
-        <span class="summary-card-title">Total Exibido</span>
+        <span class="summary-card-title">Total de Tickets</span>
         <span class="summary-card-value">${filtered.length}</span>
       </div>
     `;
 
     if (!selectedPlanId) {
-      Object.values(plansMap).forEach(p => {
+      memberPlansList.forEach(p => {
         const count = filtered.filter(t => t._planId === p.id).length;
         summaryHtml += `
-          <div class="summary-card" style="cursor:pointer;" onclick="selectPlan('${p.id}')" title="Clique para filtrar ${p.title}">
+          <div class="summary-card clickable" style="cursor:pointer;" onclick="selectPlanFilter('${p.id}')" title="Filtrar por ${p.title}">
             <span class="summary-card-title">${p.title}</span>
             <span class="summary-card-value">${count}</span>
           </div>
@@ -907,10 +1276,10 @@
       const isDone = task.percentComplete === 100;
       const isProgress = task.percentComplete > 0 && task.percentComplete < 100;
       
-      let statusLabel = "Não iniciada";
+      let statusLabel = "Não iniciado";
       let badgeClass = "pending";
 
-      if (isDone) { statusLabel = "Concluída"; badgeClass = ""; }
+      if (isDone) { statusLabel = "Concluído"; badgeClass = ""; }
       else if (isProgress) { statusLabel = "Em andamento"; badgeClass = "progress"; }
 
       const semaforo = calculateSemaforo(task);
@@ -935,7 +1304,7 @@
           </div>
 
           <div class="actions">
-            <button class="secondary" onclick="openEditModal('${task.id}')">✏️ Editar / Detalhes</button>
+            <button class="secondary" onclick="openEditModal('${task.id}')">✏️ Gerenciar</button>
             ${!isDone ? `<button onclick="quickUpdateStatus('${task.id}', '${safeEtag}', 100)">✔ Concluir</button>` : ''}
           </div>
         </div>
@@ -959,9 +1328,9 @@
     document.getElementById("count-month").innerText = monthCount;
     document.getElementById("count-others").innerText = othersCount;
 
-    gridWeek.innerHTML = weekCount > 0 ? weekHtml : "<p style='color:var(--text-muted); font-size:0.85rem;'>Nenhuma atividade nesta semana.</p>";
-    gridMonth.innerHTML = monthCount > 0 ? monthHtml : "<p style='color:var(--text-muted); font-size:0.85rem;'>Nenhuma atividade neste mês.</p>";
-    gridOthers.innerHTML = othersCount > 0 ? othersHtml : "<p style='color:var(--text-muted); font-size:0.85rem;'>Nenhuma atividade anterior.</p>";
+    gridWeek.innerHTML = weekCount > 0 ? weekHtml : "<p style='color:var(--text-muted); font-size:0.85rem;'>Nenhum ticket aberto nesta semana.</p>";
+    gridMonth.innerHTML = monthCount > 0 ? monthHtml : "<p style='color:var(--text-muted); font-size:0.85rem;'>Nenhum ticket aberto neste mês.</p>";
+    gridOthers.innerHTML = othersCount > 0 ? othersHtml : "<p style='color:var(--text-muted); font-size:0.85rem;'>Nenhum ticket anterior.</p>";
   }
 
   async function renderSemaforo() {
@@ -970,7 +1339,7 @@
     const gridLate = document.getElementById("grid-semaforo-late");
     const gridOk = document.getElementById("grid-semaforo-ok");
 
-    gridLate.innerHTML = gridOk.innerHTML = "<p style='color:var(--text-muted); font-size:0.85rem;'>Calculando semáforo...</p>";
+    gridLate.innerHTML = gridOk.innerHTML = "<p style='color:var(--text-muted); font-size:0.85rem;'>Calculando prazos...</p>";
 
     let filtered = allTasks.filter(t => {
       if (selectedPlanId && t._planId !== selectedPlanId) return false;
@@ -1013,7 +1382,7 @@
           </div>
 
           <div class="actions">
-            <button class="secondary" onclick="openEditModal('${task.id}')">✏️ Editar / Detalhes</button>
+            <button class="secondary" onclick="openEditModal('${task.id}')">✏️ Gerenciar</button>
             ${!isDone ? `<button onclick="quickUpdateStatus('${task.id}', '${safeEtag}', 100)">✔ Concluir</button>` : ''}
           </div>
         </div>
@@ -1030,18 +1399,18 @@
     document.getElementById("kpi-yellow").innerText = countYellow;
     document.getElementById("kpi-green").innerText = countGreen;
 
-    gridLate.innerHTML = lateHtml || "<p style='color:var(--text-muted); font-size:0.85rem;'>Nenhuma atividade em alerta ou atrasada! 🎉</p>";
-    gridOk.innerHTML = okHtml || "<p style='color:var(--text-muted); font-size:0.85rem;'>Nenhuma atividade no prazo encontrada.</p>";
+    gridLate.innerHTML = lateHtml || "<p style='color:var(--text-muted); font-size:0.85rem;'>Nenhum ticket em alerta ou atrasado! 🎉</p>";
+    gridOk.innerHTML = okHtml || "<p style='color:var(--text-muted); font-size:0.85rem;'>Nenhum ticket no prazo encontrado.</p>";
   }
 
   async function quickUpdateStatus(taskId, etag, newPercent) {
     try {
       const payload = { percentComplete: newPercent };
       await graphFetch(`/planner/tasks/${taskId}`, "PATCH", payload, etag);
-      loadAllDpPlans();
+      loadMemberDpPlans();
     } catch (error) {
       alert("Erro ao atualizar status. Atualizando lista...");
-      loadAllDpPlans();
+      loadMemberDpPlans();
     }
   }
 
@@ -1069,7 +1438,7 @@
       const details = await graphFetch(`/planner/tasks/${taskId}/details`);
       document.getElementById("edit-description").value = details.description || "";
     } catch (error) {
-      console.error("Erro ao carregar detalhes da tarefa:", error);
+      console.error("Erro ao carregar detalhes do ticket:", error);
       document.getElementById("edit-description").value = "";
     }
   }
@@ -1101,7 +1470,7 @@
       }, detailsEtag);
 
       document.getElementById("edit-modal").close();
-      loadAllDpPlans();
+      loadMemberDpPlans();
     } catch (error) {
       alert("Erro ao salvar edição: " + error.message);
     }
@@ -1112,16 +1481,16 @@
     const etag = document.getElementById("edit-task-etag").value;
     const taskTitle = document.getElementById("edit-title").value;
 
-    if (!confirm(`Deseja realmente cancelar/deletar a atividade "${taskTitle}"?`)) {
+    if (!confirm(`Deseja realmente cancelar/excluir o ticket "${taskTitle}"?`)) {
       return;
     }
 
     try {
       await graphFetch(`/planner/tasks/${id}`, "DELETE", null, etag);
       document.getElementById("edit-modal").close();
-      loadAllDpPlans();
+      loadMemberDpPlans();
     } catch (error) {
-      alert("Erro ao deletar tarefa: " + error.message);
+      alert("Erro ao excluir ticket: " + error.message);
     }
   }
 </script>

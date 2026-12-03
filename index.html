@@ -54,7 +54,7 @@
     
     /* Menu Lateral */
     aside {
-      width: 280px; background: var(--bg-sidebar); border-right: 1px solid var(--border);
+      width: 290px; background: var(--bg-sidebar); border-right: 1px solid var(--border);
       display: flex; flex-direction: column; padding: 20px; gap: 16px; overflow-y: auto; flex-shrink: 0;
     }
     .sidebar-brand {
@@ -62,13 +62,16 @@
       border-bottom: 1px solid var(--border); gap: 10px;
     }
     .sidebar-logo { max-width: 150px; height: auto; }
-    aside h2 { font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.5px; margin: 0; color: var(--text-muted); }
+    aside h2 {
+      font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.6px;
+      margin: 4px 0 0 0; color: var(--text-muted); font-weight: 700;
+    }
     
     .menu-list { display: flex; flex-direction: column; gap: 6px; }
     .menu-item {
       padding: 10px 12px; border-radius: 6px; cursor: pointer; font-size: 0.9rem; color: var(--text-muted);
       transition: 0.2s; border: 1px solid transparent; text-align: left; background: transparent; width: 100%;
-      font-weight: 500; display: flex; align-items: center; gap: 8px;
+      font-weight: 500; display: flex; align-items: center; justify-content: space-between; gap: 8px;
     }
     .menu-item:hover { background: #edf3ef; color: var(--text-main); }
     .menu-item.active {
@@ -77,31 +80,58 @@
       border-left: 4px solid var(--cmaa-green-dark);
     }
 
-    /* Resumo rápido dos Planos na Sidebar */
-    .sidebar-plans-box {
-      margin-top: auto;
-      padding-top: 14px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
+    /* Itens do Menu de Seleção de Planos */
+    .sidebar-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 4px 0;
     }
-    .sidebar-plan-tag {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      background: #f4f6f5;
-      padding: 6px 10px;
+    .plan-menu-item {
+      padding: 9px 12px;
       border-radius: 6px;
-      border-left: 3px solid var(--cmaa-green-mid);
+      cursor: pointer;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      transition: 0.2s;
+      border: 1px solid transparent;
+      text-align: left;
+      background: #f8faf9;
+      width: 100%;
+      font-weight: 500;
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      gap: 6px;
+      justify-content: space-between;
+      gap: 8px;
     }
-    .sidebar-plan-tag span:first-child {
+    .plan-menu-item:hover {
+      background: #edf3ef;
+      color: var(--text-main);
+    }
+    .plan-menu-item.active {
+      background: rgba(0, 121, 52, 0.12);
+      color: var(--cmaa-green-dark);
+      border-color: rgba(0, 121, 52, 0.35);
+      font-weight: 600;
+      border-left: 4px solid var(--cmaa-green-dark);
+    }
+    .plan-menu-label {
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      flex: 1;
+    }
+    .plan-menu-badge {
+      font-size: 0.72rem;
+      background: #e6ece8;
+      color: var(--cmaa-charcoal);
+      padding: 2px 8px;
+      border-radius: 10px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .plan-menu-item.active .plan-menu-badge {
+      background: var(--cmaa-green-dark);
+      color: #ffffff;
     }
 
     /* Conteúdo Principal */
@@ -120,6 +150,19 @@
     .view-container { display: none; flex-direction: column; gap: 24px; }
     .view-container.active { display: flex; }
 
+    /* Alerta de Erro de Permissão/API */
+    .alert-box {
+      background: rgba(207, 34, 46, 0.08);
+      border: 1px solid rgba(207, 34, 46, 0.35);
+      color: var(--danger);
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      line-height: 1.45;
+    }
+    .alert-box strong { display: block; margin-bottom: 4px; }
+    .alert-box ul { margin: 4px 0 0 18px; color: var(--cmaa-charcoal); }
+
     /* Barra de Ações e Filtros */
     .controls {
       display: flex; gap: 12px; background: var(--bg-card); padding: 16px; border-radius: 8px;
@@ -130,8 +173,8 @@
       padding: 8px 12px; border-radius: 6px; outline: none; font-size: 0.9rem; width: 100%;
     }
     input[type="text"]:focus, select:focus, textarea:focus { border-color: var(--cmaa-green-dark); }
-    input[type="text"] { flex: 1; min-width: 200px; }
-    select { max-width: 240px; }
+    input[type="text"] { flex: 1; min-width: 220px; }
+    select { max-width: 260px; }
     textarea { resize: vertical; min-height: 110px; }
 
     /* Botões */
@@ -146,7 +189,7 @@
     button.danger { background: var(--danger); color: #fff; }
     button.danger:hover { background: #a81a22; box-shadow: 0 2px 6px rgba(207, 34, 46, 0.25); }
 
-    /* Cards de Resumo por Plano / Bucket */
+    /* Cards de Resumo */
     .summary-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
@@ -244,128 +287,6 @@
     .semaforo-kpi span:first-child { font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; font-weight: 600; }
     .semaforo-kpi span:last-child { font-size: 1.6rem; font-weight: 700; color: var(--cmaa-charcoal); }
 
-    /* --- GOVERNANÇA POWER BI & POWER AUTOMATE --- */
-    .gov-alert-box {
-      background: rgba(207, 34, 46, 0.08);
-      border: 1px solid rgba(207, 34, 46, 0.35);
-      color: var(--danger);
-      padding: 12px 16px;
-      border-radius: 8px;
-      font-size: 0.88rem;
-      line-height: 1.45;
-    }
-    .gov-alert-box strong { display: block; margin-bottom: 4px; }
-    .gov-alert-box ul { margin: 4px 0 0 18px; color: var(--cmaa-charcoal); }
-
-    .gov-kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 14px;
-    }
-    .gov-kpi-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 14px 16px;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      border-top: 3px solid var(--cmaa-green-dark);
-    }
-    .gov-kpi-card.warn { border-top-color: var(--warning); }
-    .gov-kpi-card.err { border-top-color: var(--danger); }
-    .gov-kpi-label {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      font-weight: 600;
-    }
-    .gov-kpi-val {
-      font-size: 1.55rem;
-      font-weight: 700;
-      color: var(--cmaa-charcoal);
-    }
-    .gov-kpi-sub {
-      font-size: 0.78rem;
-      color: var(--cmaa-green-dark);
-    }
-
-    .gov-subtabs {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .gov-subtab.active {
-      background: rgba(0, 121, 52, 0.12);
-      color: var(--cmaa-green-dark);
-      border-color: var(--cmaa-green-dark);
-      font-weight: 700;
-    }
-
-    .gov-table-wrap {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      box-shadow: var(--shadow);
-      overflow-x: auto;
-    }
-    .gov-table {
-      width: 100%;
-      border-collapse: collapse;
-      text-align: left;
-    }
-    .gov-table th {
-      background: #f4f6f5;
-      color: var(--cmaa-charcoal);
-      font-size: 0.76rem;
-      text-transform: uppercase;
-      padding: 12px 14px;
-      border-bottom: 1px solid var(--border);
-      font-weight: 700;
-      white-space: nowrap;
-    }
-    .gov-table td {
-      padding: 12px 14px;
-      border-bottom: 1px solid var(--border);
-      font-size: 0.86rem;
-      vertical-align: top;
-      color: var(--text-main);
-    }
-    .gov-table tr:hover td { background: rgba(0, 121, 52, 0.03); }
-
-    .gov-pill {
-      display: inline-block;
-      padding: 3px 9px;
-      border-radius: 12px;
-      font-size: 0.72rem;
-      font-weight: 600;
-      white-space: nowrap;
-    }
-    .gov-pill-ok { background: rgba(26, 127, 55, 0.14); color: var(--success); }
-    .gov-pill-warn { background: rgba(176, 120, 0, 0.16); color: var(--warning); }
-    .gov-pill-err { background: rgba(207, 34, 46, 0.14); color: var(--danger); }
-    .gov-pill-neutral { background: rgba(43, 43, 43, 0.09); color: var(--cmaa-charcoal); }
-
-    .gov-reason {
-      font-size: 0.8rem;
-      line-height: 1.4;
-      color: var(--cmaa-charcoal);
-      max-width: 340px;
-    }
-    .gov-submeta {
-      display: block;
-      font-size: 0.76rem;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-    .gov-empty {
-      text-align: center;
-      color: var(--text-muted);
-      padding: 24px;
-      font-size: 0.88rem;
-    }
-
     /* Modal */
     dialog {
       background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border);
@@ -385,7 +306,7 @@
     <div class="login-card">
       <img src="CMAA.png" alt="Logo CMAA" class="login-logo">
       <h1>Gestão de Atividades — DP</h1>
-      <p>Acesse com sua conta corporativa Microsoft autorizada para gerenciar os planos do Departamento Pessoal.</p>
+      <p>Acesse com sua conta corporativa Microsoft para gerenciar os planos do Departamento Pessoal.</p>
       <button onclick="signIn()" style="width: 100%; padding: 12px 24px; font-size: 1rem;">Entrar com Microsoft</button>
     </div>
   </div>
@@ -398,18 +319,22 @@
       <div class="sidebar-brand">
         <img src="CMAA.png" alt="Logo CMAA" class="sidebar-logo">
       </div>
-      <h2>Navegação DP</h2>
+
+      <h2>Visões</h2>
       <div class="menu-list">
-        <button class="menu-item active" id="menu-tasks" onclick="switchView('tasks')">📋 Atividades DP</button>
-        <button class="menu-item" id="menu-semaforo" onclick="switchView('semaforo')">🚦 Semáforo de Prazos</button>
-        <button class="menu-item" id="menu-governanca" onclick="switchView('governanca')">📊 Governança BI & Fluxos</button>
+        <button class="menu-item active" id="menu-tasks" onclick="switchView('tasks')">
+          <span>📋 Atividades DP</span>
+        </button>
+        <button class="menu-item" id="menu-semaforo" onclick="switchView('semaforo')">
+          <span>🚦 Semáforo de Prazos</span>
+        </button>
       </div>
 
-      <div class="sidebar-plans-box">
-        <h2 style="margin-bottom: 4px;">Planos Conectados</h2>
-        <div id="sidebar-plans-list">
-          <span style="font-size:0.8rem; color:var(--text-muted);">Carregando planos...</span>
-        </div>
+      <div class="sidebar-divider"></div>
+
+      <h2>Planos do Planner</h2>
+      <div class="menu-list" id="sidebar-plans-menu">
+        <span style="font-size:0.8rem; color:var(--text-muted);">Carregando planos...</span>
       </div>
     </aside>
 
@@ -417,14 +342,14 @@
     <div class="main-content">
       <header>
         <div>
-          <h2 id="current-plan-title" style="margin:0; font-size: 1.2rem; color: var(--cmaa-charcoal);">Departamento Pessoal — Visão Consolidada</h2>
+          <h2 id="current-plan-title" style="margin:0; font-size: 1.2rem; color: var(--cmaa-charcoal);">Departamento Pessoal — Todos os Planos</h2>
           <span id="user-info" class="user-info">Carregando usuário...</span>
         </div>
         <button class="secondary" onclick="signOut()">Sair</button>
       </header>
 
       <div class="content-body">
-        <div id="planner-error-banner" class="gov-alert-box" style="display:none;"></div>
+        <div id="planner-error-banner" class="alert-box" style="display:none;"></div>
         
         <!-- VISÃO 1: ATIVIDADES -->
         <div id="view-tasks" class="view-container active">
@@ -432,12 +357,8 @@
           <div id="summary-cards-container" class="summary-grid"></div>
 
           <div class="controls">
-            <input type="text" id="filter-search" placeholder="🔍 Pesquisar por atividade, plano ou responsável..." oninput="renderTasks()">
+            <input type="text" id="filter-search" placeholder="🔍 Pesquisar por atividade, bucket ou responsável..." oninput="renderTasks()">
             
-            <select id="filter-plan" onchange="onPlanFilterChange()">
-              <option value="">Todos os Planos DP (5)</option>
-            </select>
-
             <select id="filter-bucket" onchange="renderTasks()">
               <option value="">Todos os Buckets (Colunas)</option>
             </select>
@@ -485,14 +406,14 @@
           </div>
 
           <div class="controls">
-            <select id="semaforo-filter-plan" onchange="renderSemaforo()">
-              <option value="">Todos os Planos DP (5)</option>
+            <select id="semaforo-filter-bucket" onchange="renderSemaforo()">
+              <option value="">Todos os Buckets (Colunas)</option>
             </select>
 
             <select id="semaforo-filter-status" onchange="renderSemaforo()">
               <option value="open">Apenas Pendentes / Em Andamento</option>
-              <option value="all">Todos os Chamados</option>
-              <option value="completed">Apenas Concluídos</option>
+              <option value="all">Todas as Atividades</option>
+              <option value="completed">Apenas Concluídas</option>
             </select>
 
             <button class="secondary" onclick="loadAllDpPlans()">↻ Atualizar Dados</button>
@@ -506,91 +427,6 @@
           <div class="time-section" style="margin-top: 16px;">
             <h3><span>✅ Atividades no Prazo</span></h3>
             <div id="grid-semaforo-ok" class="grid"></div>
-          </div>
-        </div>
-
-        <!-- VISÃO 3: GOVERNANÇA BI & POWER AUTOMATE -->
-        <div id="view-governanca" class="view-container">
-          <div id="gov-error-banner" class="gov-alert-box" style="display:none;"></div>
-
-          <div class="gov-kpi-grid">
-            <div class="gov-kpi-card">
-              <span class="gov-kpi-label">Dashboards Power BI</span>
-              <span class="gov-kpi-val" id="gov-kpi-pbi-total">0</span>
-              <span class="gov-kpi-sub" id="gov-kpi-pbi-ws">0 Workspaces mapeados</span>
-            </div>
-            <div class="gov-kpi-card warn">
-              <span class="gov-kpi-label">BIs Inativos (+30 dias)</span>
-              <span class="gov-kpi-val" id="gov-kpi-pbi-stale">0</span>
-              <span class="gov-kpi-sub">Sem atualização/atividade recente</span>
-            </div>
-            <div class="gov-kpi-card">
-              <span class="gov-kpi-label">Fluxos Power Automate</span>
-              <span class="gov-kpi-val" id="gov-kpi-flow-total">0</span>
-              <span class="gov-kpi-sub" id="gov-kpi-flow-active">0 ativos / 0 desativados</span>
-            </div>
-            <div class="gov-kpi-card err">
-              <span class="gov-kpi-label">Fluxos com Falha / Parados</span>
-              <span class="gov-kpi-val" id="gov-kpi-flow-errors">0</span>
-              <span class="gov-kpi-sub">Erros nas execuções ou sem envio</span>
-            </div>
-          </div>
-
-          <div class="controls">
-            <div class="gov-subtabs">
-              <button type="button" class="secondary gov-subtab active" id="gov-subtab-pbi" onclick="switchGovSubTab('pbi')">📊 Dashboards BI</button>
-              <button type="button" class="secondary gov-subtab" id="gov-subtab-flow" onclick="switchGovSubTab('flow')">⚡ Fluxos Power Automate</button>
-            </div>
-
-            <select id="gov-filter-workspace" onchange="renderGovTables()" style="max-width: 260px;">
-              <option value="">Todos os Workspaces</option>
-            </select>
-
-            <select id="gov-filter-sector" onchange="renderGovTables()" style="display:none; max-width: 240px;">
-              <option value="">Todos os Setores</option>
-            </select>
-
-            <input type="text" id="gov-filter-search" placeholder="🔍 Filtrar por nome, setor, status ou motivo..." oninput="renderGovTables()">
-
-            <button type="button" class="secondary" onclick="loadGovernanceData(true)">↻ Atualizar (Forçar Token)</button>
-          </div>
-
-          <div id="gov-loading" style="display:none; color: var(--cmaa-green-dark); font-weight: 600; padding: 8px 4px;">
-            Consultando APIs do Power BI e Power Automate...
-          </div>
-
-          <!-- Sub-aba 1: Dashboards Power BI -->
-          <div id="gov-panel-pbi" class="gov-table-wrap">
-            <table class="gov-table">
-              <thead>
-                <tr>
-                  <th>Dashboard / Dataset</th>
-                  <th>Workspace</th>
-                  <th>Seu Acesso</th>
-                  <th>Última Atualização</th>
-                  <th>Tempo Inativo</th>
-                  <th>Status / Motivação</th>
-                </tr>
-              </thead>
-              <tbody id="gov-tbody-pbi"></tbody>
-            </table>
-          </div>
-
-          <!-- Sub-aba 2: Fluxos Power Automate -->
-          <div id="gov-panel-flow" class="gov-table-wrap" style="display:none;">
-            <table class="gov-table">
-              <thead>
-                <tr>
-                  <th>Setor - Fluxo</th>
-                  <th>Setor</th>
-                  <th>Propriedade</th>
-                  <th>Status</th>
-                  <th>Qtd. Erros (Últ. 25)</th>
-                  <th>Saúde / Motivação do Erro</th>
-                </tr>
-              </thead>
-              <tbody id="gov-tbody-flow"></tbody>
-            </table>
           </div>
         </div>
 
@@ -672,14 +508,11 @@
     "jwei6ErChkylUV_AsPSjiGQADiFi"
   ];
 
-  // Deixe vazio ([]) para permitir qualquer usuário autenticado do tenant CMAA
-  // ou preencha os e-mails autorizados do DP em minúsculo:
-  const AUTHORIZED_USERS = [
-    // "analista.dp@cmaa.ind.br",
-    // "c1010556@cmaa.ind.br"
-  ];
+  // Deixe vazio ([]) para liberar a qualquer usuário autenticado do tenant CMAA
+  // ou adicione e-mails específicos em minúsculo:
+  const AUTHORIZED_USERS = [];
 
-  // Regras de SLA (dias corridos após abertura) adaptadas para rotinas de DP
+  // Regras de SLA (dias corridos após abertura caso a tarefa não tenha dueDateTime)
   const SLA_RULES = {
     "admissao": 3,
     "rescisao": 2,
@@ -694,6 +527,7 @@
   };
 
   let currentAccount = null;
+  let selectedPlanId = ""; // "" = Todos os Planos
   let allTasks = [];
   let plansMap = {};        // planId -> { id, title }
   let bucketsMap = {};      // bucketId -> { id, name, planId }
@@ -746,7 +580,7 @@
   }
 
   function switchView(viewName) {
-    document.querySelectorAll(".menu-item").forEach(el => el.classList.remove("active"));
+    document.querySelectorAll("#menu-tasks, #menu-semaforo").forEach(el => el.classList.remove("active"));
     document.querySelectorAll(".view-container").forEach(el => el.classList.remove("active"));
 
     if (viewName === 'tasks') {
@@ -757,14 +591,28 @@
       document.getElementById("menu-semaforo").classList.add("active");
       document.getElementById("view-semaforo").classList.add("active");
       renderSemaforo();
-    } else if (viewName === 'governanca') {
-      document.getElementById("menu-governanca").classList.add("active");
-      document.getElementById("view-governanca").classList.add("active");
-      if (!govHasLoadedOnce) {
-        loadGovernanceData(false);
-      } else {
-        renderGovTables();
-      }
+    }
+  }
+
+  // Seleção de Plano pelo Menu Lateral
+  function selectPlan(planId) {
+    selectedPlanId = planId || "";
+    
+    // Atualiza título do cabeçalho
+    const headerTitle = document.getElementById("current-plan-title");
+    if (!selectedPlanId) {
+      headerTitle.innerText = "Departamento Pessoal — Todos os Planos";
+    } else if (plansMap[selectedPlanId]) {
+      headerTitle.innerText = `Departamento Pessoal ➔ ${plansMap[selectedPlanId].title}`;
+    }
+
+    renderSidebarPlansMenu();
+    updateBucketFilterOptions();
+
+    if (document.getElementById("view-tasks").classList.contains("active")) {
+      renderTasks();
+    } else if (document.getElementById("view-semaforo").classList.contains("active")) {
+      renderSemaforo();
     }
   }
 
@@ -855,8 +703,12 @@
 
     allTasks = loadedTasks.sort((a, b) => new Date(b.createdDateTime) - new Date(a.createdDateTime));
 
-    populatePlanAndBucketFilters();
-    renderSidebarPlansSummary();
+    if (selectedPlanId && !plansMap[selectedPlanId]) {
+      selectedPlanId = "";
+    }
+
+    renderSidebarPlansMenu();
+    updateBucketFilterOptions();
 
     if (document.getElementById("view-tasks").classList.contains("active")) {
       renderTasks();
@@ -865,30 +717,43 @@
     }
   }
 
-  function populatePlanAndBucketFilters() {
-    const planSelectTasks = document.getElementById("filter-plan");
-    const planSelectSemaforo = document.getElementById("semaforo-filter-plan");
-    const prevPlanTasks = planSelectTasks.value;
-    const prevPlanSemaforo = planSelectSemaforo.value;
-
+  function renderSidebarPlansMenu() {
+    const container = document.getElementById("sidebar-plans-menu");
     const loadedPlans = Object.values(plansMap);
-    const planOptionsHtml =
-      `<option value="">Todos os Planos DP (${loadedPlans.length})</option>` +
-      loadedPlans.map(p => `<option value="${p.id}">${p.title}</option>`).join("");
 
-    planSelectTasks.innerHTML = planOptionsHtml;
-    planSelectSemaforo.innerHTML = planOptionsHtml;
+    if (!loadedPlans.length) {
+      container.innerHTML = '<span style="font-size:0.8rem; color:var(--danger);">Nenhum plano disponível.</span>';
+      return;
+    }
 
-    if (plansMap[prevPlanTasks]) planSelectTasks.value = prevPlanTasks;
-    if (plansMap[prevPlanSemaforo]) planSelectSemaforo.value = prevPlanSemaforo;
+    const totalOpen = allTasks.filter(t => t.percentComplete < 100).length;
 
-    updateBucketFilterOptions();
+    let html = `
+      <button class="plan-menu-item ${selectedPlanId === "" ? "active" : ""}" onclick="selectPlan('')">
+        <span class="plan-menu-label">🗂️ Todos os Planos</span>
+        <span class="plan-menu-badge">${totalOpen}</span>
+      </button>
+    `;
+
+    loadedPlans.forEach(p => {
+      const openCount = allTasks.filter(t => t._planId === p.id && t.percentComplete < 100).length;
+      const isActive = selectedPlanId === p.id;
+      html += `
+        <button class="plan-menu-item ${isActive ? "active" : ""}" onclick="selectPlan('${p.id}')" title="${p.title}">
+          <span class="plan-menu-label">📁 ${p.title}</span>
+          <span class="plan-menu-badge">${openCount}</span>
+        </button>
+      `;
+    });
+
+    container.innerHTML = html;
   }
 
   function updateBucketFilterOptions() {
-    const selectedPlanId = document.getElementById("filter-plan").value;
-    const bucketSelect = document.getElementById("filter-bucket");
-    const prevBucket = bucketSelect.value;
+    const bucketSelectTasks = document.getElementById("filter-bucket");
+    const bucketSelectSemaforo = document.getElementById("semaforo-filter-bucket");
+    const prevTasks = bucketSelectTasks.value;
+    const prevSemaforo = bucketSelectSemaforo.value;
 
     let optionsHtml = '<option value="">Todos os Buckets (Colunas)</option>';
 
@@ -903,33 +768,11 @@
       });
     }
 
-    bucketSelect.innerHTML = optionsHtml;
-    if (bucketsMap[prevBucket]) bucketSelect.value = prevBucket;
-  }
+    bucketSelectTasks.innerHTML = optionsHtml;
+    bucketSelectSemaforo.innerHTML = optionsHtml;
 
-  function onPlanFilterChange() {
-    updateBucketFilterOptions();
-    renderTasks();
-  }
-
-  function renderSidebarPlansSummary() {
-    const container = document.getElementById("sidebar-plans-list");
-    const loadedPlans = Object.values(plansMap);
-
-    if (!loadedPlans.length) {
-      container.innerHTML = '<span style="font-size:0.8rem; color:var(--danger);">Nenhum plano carregado.</span>';
-      return;
-    }
-
-    container.innerHTML = loadedPlans.map(p => {
-      const openCount = allTasks.filter(t => t._planId === p.id && t.percentComplete < 100).length;
-      return `
-        <div class="sidebar-plan-tag" title="${p.title}">
-          <span>${p.title}</span>
-          <span class="count-pill">${openCount}</span>
-        </div>
-      `;
-    }).join("");
+    bucketSelectTasks.value = (prevTasks && bucketsMap[prevTasks] && (!selectedPlanId || bucketsMap[prevTasks].planId === selectedPlanId)) ? prevTasks : "";
+    bucketSelectSemaforo.value = (prevSemaforo && bucketsMap[prevSemaforo] && (!selectedPlanId || bucketsMap[prevSemaforo].planId === selectedPlanId)) ? prevSemaforo : "";
   }
 
   async function getAssigneeNames(assignments) {
@@ -989,7 +832,6 @@
 
   async function renderTasks() {
     const searchText = document.getElementById("filter-search").value.toLowerCase();
-    const selectedPlan = document.getElementById("filter-plan").value;
     const selectedBucket = document.getElementById("filter-bucket").value;
     const statusFilter = document.getElementById("filter-status").value;
 
@@ -1003,32 +845,32 @@
     let filtered = allTasks.filter(t => {
       if (statusFilter === "open" && t.percentComplete === 100) return false;
       if (statusFilter === "completed" && t.percentComplete !== 100) return false;
-      if (selectedPlan && t._planId !== selectedPlan) return false;
+      if (selectedPlanId && t._planId !== selectedPlanId) return false;
       if (selectedBucket && t.bucketId !== selectedBucket) return false;
       return true;
     });
 
-    // Cards de resumo: se nenhum plano específico estiver filtrado, resume por Plano DP;
-    // se um plano específico estiver selecionado, resume por Bucket daquele plano.
+    // Cards de resumo superiores:
+    // Em "Todos os Planos", mostra o total por plano; em um plano específico, mostra o total por bucket.
     let summaryHtml = `
       <div class="summary-card" style="border-top-color: var(--cmaa-charcoal);">
-        <span class="summary-card-title">Total Filtrado</span>
+        <span class="summary-card-title">Total Exibido</span>
         <span class="summary-card-value">${filtered.length}</span>
       </div>
     `;
 
-    if (!selectedPlan) {
+    if (!selectedPlanId) {
       Object.values(plansMap).forEach(p => {
         const count = filtered.filter(t => t._planId === p.id).length;
         summaryHtml += `
-          <div class="summary-card">
-            <span class="summary-card-title" title="${p.title}">${p.title}</span>
+          <div class="summary-card" style="cursor:pointer;" onclick="selectPlan('${p.id}')" title="Clique para filtrar ${p.title}">
+            <span class="summary-card-title">${p.title}</span>
             <span class="summary-card-value">${count}</span>
           </div>
         `;
       });
     } else {
-      const planBuckets = bucketsByPlan[selectedPlan] || [];
+      const planBuckets = bucketsByPlan[selectedPlanId] || [];
       planBuckets.forEach(b => {
         const count = filtered.filter(t => t.bucketId === b.id).length;
         summaryHtml += `
@@ -1079,7 +921,7 @@
       const cardHtml = `
         <div class="card ${semaforo.class}">
           <div>
-            <span class="plan-chip">📁 ${task._planTitle}</span>
+            ${!selectedPlanId ? `<span class="plan-chip">📁 ${task._planTitle}</span>` : ""}
             <div class="card-header">
               <p class="task-title">${task.title}</p>
               <span class="badge ${badgeClass}">${statusLabel}</span>
@@ -1123,7 +965,7 @@
   }
 
   async function renderSemaforo() {
-    const selectedPlan = document.getElementById("semaforo-filter-plan").value;
+    const selectedBucket = document.getElementById("semaforo-filter-bucket").value;
     const statusFilter = document.getElementById("semaforo-filter-status").value;
     const gridLate = document.getElementById("grid-semaforo-late");
     const gridOk = document.getElementById("grid-semaforo-ok");
@@ -1131,7 +973,8 @@
     gridLate.innerHTML = gridOk.innerHTML = "<p style='color:var(--text-muted); font-size:0.85rem;'>Calculando semáforo...</p>";
 
     let filtered = allTasks.filter(t => {
-      if (selectedPlan && t._planId !== selectedPlan) return false;
+      if (selectedPlanId && t._planId !== selectedPlanId) return false;
+      if (selectedBucket && t.bucketId !== selectedBucket) return false;
       if (statusFilter === "open" && t.percentComplete === 100) return false;
       if (statusFilter === "completed" && t.percentComplete !== 100) return false;
       return true;
@@ -1156,7 +999,7 @@
       const cardHtml = `
         <div class="card ${semaforo.class}">
           <div>
-            <span class="plan-chip">📁 ${task._planTitle}</span>
+            ${!selectedPlanId ? `<span class="plan-chip">📁 ${task._planTitle}</span>` : ""}
             <div class="card-header">
               <p class="task-title">${task.title}</p>
               <span class="badge ${semaforo.status === 'late' ? 'danger' : ''}">${semaforo.label}</span>
@@ -1206,7 +1049,6 @@
     const task = allTasks.find(t => t.id === taskId);
     if (!task) return;
 
-    // Popula apenas os buckets pertencentes ao plano da tarefa selecionada
     const planBuckets = bucketsByPlan[task._planId] || [];
     document.getElementById("edit-bucket").innerHTML = planBuckets
       .map(b => `<option value="${b.id}">${b.name}</option>`)
@@ -1280,560 +1122,6 @@
       loadAllDpPlans();
     } catch (error) {
       alert("Erro ao deletar tarefa: " + error.message);
-    }
-  }
-
-  // =========================================================================
-  // MÓDULO DE GOVERNANÇA: POWER BI & POWER AUTOMATE
-  // =========================================================================
-  const GOV_PBI_SCOPES = [
-    "https://analysis.windows.net/powerbi/api/Workspace.Read.All",
-    "https://analysis.windows.net/powerbi/api/Report.Read.All",
-    "https://analysis.windows.net/powerbi/api/Dataset.Read.All"
-  ];
-
-  const GOV_FLOW_SCOPES = [
-    "https://service.flow.microsoft.com/Flows.Read.All",
-    "https://service.flow.microsoft.com/Flows.Manage.All"
-  ];
-
-  let govActiveSubTab = "pbi";
-  let govHasLoadedOnce = false;
-  let govPbiReports = [];
-  let govFlows = [];
-  let govDiagnostics = [];
-
-  function govEscapeHtml(value) {
-    if (value === null || value === undefined) return "";
-    return String(value)
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;")
-      .replace(/'/g, "&#039;");
-  }
-
-  function govAddDiag(context, err) {
-    const msg = context + ": " + (err && err.message ? err.message : String(err));
-    if (govDiagnostics.indexOf(msg) === -1) {
-      govDiagnostics.push(msg);
-    }
-    console.error(msg, err);
-  }
-
-  function govRenderDiag() {
-    const banner = document.getElementById("gov-error-banner");
-    if (!banner) return;
-    if (!govDiagnostics.length) {
-      banner.style.display = "none";
-      banner.innerHTML = "";
-      return;
-    }
-    banner.style.display = "block";
-    banner.innerHTML =
-      "<strong>Avisos técnicos de API / Permissões (" + govDiagnostics.length + "):</strong>" +
-      "<ul>" +
-      govDiagnostics.map(item => "<li>" + govEscapeHtml(item) + "</li>").join("") +
-      "</ul>";
-  }
-
-  async function govFetchJson(url, token, label) {
-    const res = await fetch(url, {
-      headers: { Authorization: "Bearer " + token }
-    });
-    const raw = await res.text();
-    let parsed = {};
-    try {
-      parsed = raw ? JSON.parse(raw) : {};
-    } catch (_) {
-      throw new Error("Resposta inválida em " + label + " [HTTP " + res.status + "]");
-    }
-    if (!res.ok) {
-      const apiErr =
-        (parsed && parsed.error && (parsed.error.message || parsed.error.code)) ||
-        parsed.message ||
-        res.statusText;
-      throw new Error("HTTP " + res.status + " — " + apiErr);
-    }
-    return parsed;
-  }
-
-  async function govAcquireToken(scopes, forceRefresh) {
-    const request = {
-      scopes: scopes,
-      account: currentAccount,
-      forceRefresh: Boolean(forceRefresh)
-    };
-    try {
-      const silent = await msalInstance.acquireTokenSilent(request);
-      return silent.accessToken;
-    } catch (_) {
-      const popup = await msalInstance.acquireTokenPopup({
-        scopes: scopes,
-        account: currentAccount
-      });
-      return popup.accessToken;
-    }
-  }
-
-  function govTimeAgo(dateString) {
-    if (!dateString) return { label: "Sem registro", days: 999 };
-    const diffMs = Date.now() - new Date(dateString).getTime();
-    if (Number.isNaN(diffMs)) return { label: "Data inválida", days: 999 };
-    const mins = Math.floor(diffMs / 60000);
-    const hours = Math.floor(mins / 60);
-    const days = Math.floor(hours / 24);
-    if (days > 0) return { label: "Há " + days + " dia(s)", days: days };
-    if (hours > 0) return { label: "Há " + hours + " hora(s)", days: 0 };
-    return { label: "Há " + Math.max(1, mins) + " min", days: 0 };
-  }
-
-  function extractFlowSector(flowName) {
-    if (!flowName || typeof flowName !== "string") return "Sem Setor";
-    const dashIndex = flowName.indexOf("-");
-    if (dashIndex === -1) return "Sem Setor";
-    const sector = flowName.slice(0, dashIndex).trim();
-    return sector || "Sem Setor";
-  }
-
-  function explainPbiMotivation(reportItem) {
-    const statusUpper = (reportItem.refreshStatus || "").toUpperCase();
-    if (statusUpper === "FAILED" || statusUpper === "UNKNOWN") {
-      return {
-        pillClass: "gov-pill-err",
-        pillText: "Falha na atualização",
-        reason: "A última atualização automática do conjunto de dados falhou no Power BI. Verifique credenciais da fonte de dados, gateway ou erro no modelo/consulta."
-      };
-    }
-    if (statusUpper === "DISABLED") {
-      return {
-        pillClass: "gov-pill-warn",
-        pillText: "Atualização desativada",
-        reason: "A atualização agendada desse dataset está desativada no Power BI; os dados exibidos podem estar desatualizados."
-      };
-    }
-    if (reportItem.refreshRestricted403) {
-      return {
-        pillClass: "gov-pill-warn",
-        pillText: "Histórico restrito (403)",
-        reason: "Não foi possível consultar o histórico de atualizações deste dataset (permissão restrita ou dataset Push/sem histórico de refresh)."
-      };
-    }
-    if (!reportItem.hasRefreshDate) {
-      return {
-        pillClass: "gov-pill-warn",
-        pillText: "Sem histórico de refresh",
-        reason: "Não há registro de atualização agendada/recente para o dataset (pode ser dataset Push, upload manual único ou sem histórico disponível)."
-      };
-    }
-    if (reportItem.inactiveDays > 30) {
-      return {
-        pillClass: "gov-pill-warn",
-        pillText: "Sem atualização há +" + reportItem.inactiveDays + "d",
-        reason: "O dashboard está há mais de 30 dias sem atualização de dados. Vale validar se ainda é utilizado ou se o agendamento parou."
-      };
-    }
-    return {
-      pillClass: "gov-pill-ok",
-      pillText: "Atualizado",
-      reason: "Dashboard ativo e com atualização recente dentro do esperado."
-    };
-  }
-
-  function explainFlowMotivation(flowItem) {
-    if (!flowItem.isActive) {
-      return {
-        pillClass: "gov-pill-neutral",
-        pillText: "Fluxo Desativado",
-        reason: "O fluxo está desligado (inativo) no Power Automate; por isso não executa gatilhos nem envia dados no momento."
-      };
-    }
-    if (flowItem.errorCount > 0 && flowItem.lastFailedIsLatest) {
-      const detail = flowItem.lastErrorMsg ? " Detalhe técnico: " + flowItem.lastErrorMsg : "";
-      return {
-        pillClass: "gov-pill-err",
-        pillText: "Última execução falhou",
-        reason: "A execução mais recente terminou com erro (e há " + flowItem.errorCount + " falha(s) nas últimas 25 execuções). Geralmente ocorre por conexão expirada, permissão ou dado inválido." + detail
-      };
-    }
-    if (flowItem.errorCount > 0) {
-      return {
-        pillClass: "gov-pill-warn",
-        pillText: flowItem.errorCount + " erro(s) recentes",
-        reason: "A última execução teve sucesso, mas houve falha(s) nas últimas 25 execuções. Recomenda-se abrir o histórico do fluxo para checar intermitências."
-      };
-    }
-    if (flowItem.lastSuccDays > 3) {
-      return {
-        pillClass: "gov-pill-warn",
-        pillText: "Sem envio (" + flowItem.lastSuccAgoLabel + ")",
-        reason: "O fluxo está ativo e sem erros recentes, mas não registra execução bem-sucedida há mais de 3 dias (pode não ter sido disparado ou depender de evento externo)."
-      };
-    }
-    return {
-      pillClass: "gov-pill-ok",
-      pillText: "Saudável",
-      reason: "Fluxo ativo, sem falhas recentes e com execuções dentro do período esperado."
-    };
-  }
-
-  async function fetchGovPowerBI(forceRefresh) {
-    let token;
-    try {
-      token = await govAcquireToken(GOV_PBI_SCOPES, forceRefresh);
-    } catch (err) {
-      govAddDiag("Token Power BI", err);
-      return;
-    }
-
-    let workspaces = [];
-    try {
-      const wsJson = await govFetchJson("https://api.powerbi.com/v1.0/myorg/groups", token, "Workspaces");
-      workspaces = wsJson.value || [];
-    } catch (err) {
-      govAddDiag("Workspaces Power BI", err);
-    }
-
-    workspaces.unshift({ id: "me", name: "Meu Workspace (Pessoal)", isPersonal: true });
-
-    const reportsFound = [];
-    const userEmail = (currentAccount && currentAccount.username ? currentAccount.username : "").toLowerCase();
-
-    for (let i = 0; i < workspaces.length; i++) {
-      const ws = workspaces[i];
-      const baseUrl = ws.isPersonal
-        ? "https://api.powerbi.com/v1.0/myorg"
-        : "https://api.powerbi.com/v1.0/myorg/groups/" + encodeURIComponent(ws.id);
-
-      let reports = [];
-      try {
-        const repJson = await govFetchJson(baseUrl + "/reports", token, "Reports (" + ws.name + ")");
-        reports = (repJson.value || []).filter(r => (r.reportType || "PowerBIReport") === "PowerBIReport");
-      } catch (err) {
-        govAddDiag("Relatórios [" + ws.name + "]", err);
-        continue;
-      }
-
-      if (!reports.length) continue;
-
-      let datasets = [];
-      try {
-        const dsJson = await govFetchJson(baseUrl + "/datasets", token, "Datasets (" + ws.name + ")");
-        datasets = dsJson.value || [];
-      } catch (_) {}
-
-      let users = [];
-      if (!ws.isPersonal) {
-        try {
-          const uJson = await govFetchJson(baseUrl + "/users", token, "Users (" + ws.name + ")");
-          users = uJson.value || [];
-        } catch (_) {}
-      }
-
-      const myUser = users.find(u => u.identifier && u.identifier.toLowerCase() === userEmail);
-      const myRole = ws.isPersonal ? "Owner (Admin)" : ((myUser && myUser.groupUserAccessRight) || "Member / Viewer");
-
-      const dsMap = {};
-      datasets.forEach(d => { dsMap[d.id] = d; });
-
-      for (let j = 0; j < reports.length; j++) {
-        const rep = reports[j];
-        const ds = dsMap[rep.datasetId] || {};
-        let lastRefreshDate = null;
-        let refreshStatus = "N/A";
-        let refreshRestricted403 = false;
-
-        if (rep.datasetId) {
-          try {
-            const refJson = await govFetchJson(
-              baseUrl + "/datasets/" + encodeURIComponent(rep.datasetId) + "/refreshes?$top=1",
-              token,
-              "Refreshes (" + rep.name + ")"
-            );
-            if (refJson.value && refJson.value.length > 0) {
-              lastRefreshDate = refJson.value[0].endTime || refJson.value[0].startTime;
-              refreshStatus = refJson.value[0].status || "Completed";
-            }
-          } catch (refErr) {
-            if (refErr && String(refErr.message).indexOf("403") !== -1) {
-              refreshRestricted403 = true;
-              refreshStatus = "403";
-            } else {
-              refreshStatus = "Indisponível";
-            }
-          }
-        }
-
-        const inactivity = govTimeAgo(lastRefreshDate);
-        const item = {
-          name: rep.name || "Sem nome",
-          webUrl: rep.webUrl || "#",
-          workspace: ws.name,
-          role: myRole,
-          configuredBy: ds.configuredBy || (currentAccount && currentAccount.username) || "Não informado",
-          lastActivity: lastRefreshDate ? new Date(lastRefreshDate).toLocaleString("pt-BR") : "Sem histórico de refresh",
-          hasRefreshDate: Boolean(lastRefreshDate),
-          inactivityLabel: inactivity.label,
-          inactiveDays: inactivity.days,
-          refreshStatus: refreshStatus,
-          refreshRestricted403: refreshRestricted403
-        };
-        item.motivation = explainPbiMotivation(item);
-        reportsFound.push(item);
-      }
-    }
-
-    govPbiReports = reportsFound;
-
-    document.getElementById("gov-kpi-pbi-total").textContent = reportsFound.length;
-    document.getElementById("gov-kpi-pbi-ws").textContent = workspaces.length + " Workspaces mapeados";
-    document.getElementById("gov-kpi-pbi-stale").textContent = reportsFound.filter(r => r.inactiveDays > 30).length;
-
-    const wsSelect = document.getElementById("gov-filter-workspace");
-    const prevWs = wsSelect.value;
-    const uniqueWs = Array.from(new Set(reportsFound.map(r => r.workspace))).sort((a, b) => a.localeCompare(b, "pt-BR"));
-    wsSelect.innerHTML =
-      '<option value="">Todos os Workspaces (' + uniqueWs.length + ')</option>' +
-      uniqueWs.map(w => '<option value="' + govEscapeHtml(w) + '">' + govEscapeHtml(w) + "</option>").join("");
-    if (uniqueWs.indexOf(prevWs) !== -1) {
-      wsSelect.value = prevWs;
-    }
-  }
-
-  async function fetchGovPowerAutomate(forceRefresh) {
-    let token;
-    try {
-      token = await govAcquireToken(GOV_FLOW_SCOPES, forceRefresh);
-    } catch (_) {
-      try {
-        token = await govAcquireToken(["https://service.flow.microsoft.com/Flows.Read.All"], forceRefresh);
-      } catch (err) {
-        govAddDiag("Token Power Automate", err);
-        return;
-      }
-    }
-
-    let environments = [];
-    try {
-      const envJson = await govFetchJson(
-        "https://api.flow.microsoft.com/providers/Microsoft.ProcessSimple/environments?api-version=2016-11-01",
-        token,
-        "Ambientes Flow"
-      );
-      environments = envJson.value || [];
-    } catch (err) {
-      govAddDiag("Ambientes Power Automate", err);
-      return;
-    }
-
-    const flowsFound = [];
-    const myId = currentAccount && currentAccount.localAccountId;
-
-    for (let i = 0; i < environments.length; i++) {
-      const env = environments[i];
-      const envName = env.name;
-      const envDisplay = (env.properties && env.properties.displayName) || envName;
-
-      let flows = [];
-      try {
-        const flowJson = await govFetchJson(
-          "https://api.flow.microsoft.com/providers/Microsoft.ProcessSimple/environments/" + encodeURIComponent(envName) + "/flows?api-version=2016-11-01",
-          token,
-          "Fluxos (" + envDisplay + ")"
-        );
-        flows = flowJson.value || [];
-      } catch (err) {
-        govAddDiag("Fluxos [" + envDisplay + "]", err);
-        continue;
-      }
-
-      for (let j = 0; j < flows.length; j++) {
-        const f = flows[j];
-        const props = f.properties || {};
-        const displayName = props.displayName || f.name;
-        const sector = extractFlowSector(displayName);
-        const isActive = props.state === "Started";
-        const creatorId = props.creator && props.creator.userId;
-        const isOwner = Boolean(creatorId && myId && creatorId === myId);
-
-        let errorCount = 0;
-        let lastErrorTime = null;
-        let lastSuccessTime = null;
-        let lastErrorMsg = "";
-
-        try {
-          const runsJson = await govFetchJson(
-            "https://api.flow.microsoft.com/providers/Microsoft.ProcessSimple/environments/" +
-              encodeURIComponent(envName) +
-              "/flows/" +
-              encodeURIComponent(f.name) +
-              "/runs?api-version=2016-11-01&$top=25",
-            token,
-            "Runs (" + displayName + ")"
-          );
-          const runs = runsJson.value || [];
-          for (let k = 0; k < runs.length; k++) {
-            const run = runs[k];
-            const status = run.properties && run.properties.status;
-            const startTime = run.properties && run.properties.startTime;
-            if (status === "Failed") {
-              errorCount++;
-              if (!lastErrorTime) {
-                lastErrorTime = startTime;
-                lastErrorMsg = (run.properties && run.properties.error && run.properties.error.message) || "";
-              }
-            } else if (status === "Succeeded" && !lastSuccessTime) {
-              lastSuccessTime = startTime;
-            }
-          }
-        } catch (_) {}
-
-        const lastSuccAgo = govTimeAgo(lastSuccessTime);
-        const lastFailedIsLatest = Boolean(
-          errorCount > 0 && (!lastSuccessTime || new Date(lastErrorTime) > new Date(lastSuccessTime))
-        );
-
-        const item = {
-          name: displayName,
-          sector: sector,
-          environment: envDisplay,
-          ownership: isOwner ? "Proprietário" : "Compartilhado",
-          state: isActive ? "Ativo" : "Inativo",
-          isActive: isActive,
-          errorCount: errorCount,
-          lastFailedIsLatest: lastFailedIsLatest,
-          lastErrorMsg: lastErrorMsg,
-          lastSuccDays: lastSuccAgo.days,
-          lastSuccAgoLabel: lastSuccAgo.label
-        };
-        item.motivation = explainFlowMotivation(item);
-        flowsFound.push(item);
-      }
-    }
-
-    govFlows = flowsFound;
-
-    document.getElementById("gov-kpi-flow-total").textContent = flowsFound.length;
-    const activeCount = flowsFound.filter(f => f.isActive).length;
-    document.getElementById("gov-kpi-flow-active").textContent =
-      activeCount + " ativos / " + (flowsFound.length - activeCount) + " desativados";
-    document.getElementById("gov-kpi-flow-errors").textContent = flowsFound.filter(
-      f => f.isActive && (f.errorCount > 0 || f.lastSuccDays > 3)
-    ).length;
-
-    const sectorSelect = document.getElementById("gov-filter-sector");
-    const prevSector = sectorSelect.value;
-    const uniqueSectors = Array.from(new Set(flowsFound.map(f => f.sector))).sort((a, b) => a.localeCompare(b, "pt-BR"));
-    sectorSelect.innerHTML =
-      '<option value="">Todos os Setores (' + uniqueSectors.length + ')</option>' +
-      uniqueSectors.map(s => '<option value="' + govEscapeHtml(s) + '">' + govEscapeHtml(s) + "</option>").join("");
-    if (uniqueSectors.indexOf(prevSector) !== -1) {
-      sectorSelect.value = prevSector;
-    }
-  }
-
-  async function loadGovernanceData(forceRefresh) {
-    govDiagnostics = [];
-    govRenderDiag();
-    const loader = document.getElementById("gov-loading");
-    if (loader) loader.style.display = "block";
-
-    try {
-      await Promise.all([
-        fetchGovPowerBI(Boolean(forceRefresh)),
-        fetchGovPowerAutomate(Boolean(forceRefresh))
-      ]);
-      govHasLoadedOnce = true;
-      renderGovTables();
-    } catch (err) {
-      govAddDiag("Carregamento de Governança", err);
-    } finally {
-      govRenderDiag();
-      if (loader) loader.style.display = "none";
-    }
-  }
-
-  function switchGovSubTab(subTab) {
-    govActiveSubTab = subTab;
-    const isPbi = subTab === "pbi";
-    document.getElementById("gov-subtab-pbi").classList.toggle("active", isPbi);
-    document.getElementById("gov-subtab-flow").classList.toggle("active", !isPbi);
-    document.getElementById("gov-panel-pbi").style.display = isPbi ? "block" : "none";
-    document.getElementById("gov-panel-flow").style.display = isPbi ? "none" : "block";
-    document.getElementById("gov-filter-workspace").style.display = isPbi ? "block" : "none";
-    document.getElementById("gov-filter-sector").style.display = isPbi ? "none" : "block";
-    renderGovTables();
-  }
-
-  function renderGovTables() {
-    const term = (document.getElementById("gov-filter-search").value || "").toLowerCase().trim();
-    const selectedWs = document.getElementById("gov-filter-workspace").value;
-    const selectedSector = document.getElementById("gov-filter-sector").value;
-
-    const tbodyPbi = document.getElementById("gov-tbody-pbi");
-    const filteredPbi = govPbiReports.filter(r => {
-      if (selectedWs && r.workspace !== selectedWs) return false;
-      if (!term) return true;
-      return (
-        r.name.toLowerCase().indexOf(term) !== -1 ||
-        r.workspace.toLowerCase().indexOf(term) !== -1 ||
-        r.motivation.pillText.toLowerCase().indexOf(term) !== -1 ||
-        r.motivation.reason.toLowerCase().indexOf(term) !== -1
-      );
-    });
-
-    if (!filteredPbi.length) {
-      tbodyPbi.innerHTML = '<tr><td colspan="6" class="gov-empty">Nenhum dashboard Power BI encontrado para o filtro selecionado.</td></tr>';
-    } else {
-      tbodyPbi.innerHTML = filteredPbi
-        .map(r => {
-          const staleClass = r.inactiveDays > 30 ? "gov-pill-warn" : "gov-pill-ok";
-          return (
-            "<tr>" +
-              '<td><a href="' + govEscapeHtml(r.webUrl) + '" target="_blank" style="color: var(--cmaa-green-dark); font-weight: 600; text-decoration: none;">' + govEscapeHtml(r.name) + "</a>" +
-              '<span class="gov-submeta">Dataset por: ' + govEscapeHtml(r.configuredBy) + "</span></td>" +
-              "<td>" + govEscapeHtml(r.workspace) + "</td>" +
-              '<td><span class="gov-pill gov-pill-neutral">' + govEscapeHtml(r.role) + "</span></td>" +
-              "<td>" + govEscapeHtml(r.lastActivity) + '<span class="gov-submeta">Refresh: ' + govEscapeHtml(r.refreshStatus) + "</span></td>" +
-              '<td><span class="gov-pill ' + staleClass + '">' + govEscapeHtml(r.inactivityLabel) + "</span></td>" +
-              '<td><span class="gov-pill ' + r.motivation.pillClass + '">' + govEscapeHtml(r.motivation.pillText) + '</span><div class="gov-reason" style="margin-top:4px;">' + govEscapeHtml(r.motivation.reason) + "</div></td>" +
-            "</tr>"
-          );
-        })
-        .join("");
-    }
-
-    const tbodyFlow = document.getElementById("gov-tbody-flow");
-    const filteredFlows = govFlows.filter(f => {
-      if (selectedSector && f.sector !== selectedSector) return false;
-      if (!term) return true;
-      return (
-        f.name.toLowerCase().indexOf(term) !== -1 ||
-        f.sector.toLowerCase().indexOf(term) !== -1 ||
-        f.environment.toLowerCase().indexOf(term) !== -1 ||
-        f.motivation.pillText.toLowerCase().indexOf(term) !== -1 ||
-        f.motivation.reason.toLowerCase().indexOf(term) !== -1
-      );
-    });
-
-    if (!filteredFlows.length) {
-      tbodyFlow.innerHTML = '<tr><td colspan="6" class="gov-empty">Nenhum fluxo Power Automate encontrado para o filtro selecionado.</td></tr>';
-    } else {
-      tbodyFlow.innerHTML = filteredFlows
-        .map(f => {
-          const errColor = f.errorCount > 0 ? "var(--danger)" : "var(--cmaa-charcoal)";
-          return (
-            "<tr>" +
-              "<td><strong>" + govEscapeHtml(f.name) + "</strong><span class='gov-submeta'>Ambiente: " + govEscapeHtml(f.environment) + "</span></td>" +
-              '<td><span class="gov-pill gov-pill-neutral">' + govEscapeHtml(f.sector) + "</span></td>" +
-              '<td><span class="gov-pill gov-pill-neutral">' + govEscapeHtml(f.ownership) + "</span></td>" +
-              '<td><span class="gov-pill ' + (f.isActive ? "gov-pill-ok" : "gov-pill-neutral") + '">' + govEscapeHtml(f.state) + "</span></td>" +
-              '<td><strong style="color:' + errColor + ';">' + f.errorCount + "</strong></td>" +
-              '<td><span class="gov-pill ' + f.motivation.pillClass + '">' + govEscapeHtml(f.motivation.pillText) + '</span><div class="gov-reason" style="margin-top:4px;">' + govEscapeHtml(f.motivation.reason) + "</div></td>" +
-            "</tr>"
-          );
-        })
-        .join("");
     }
   }
 </script>
